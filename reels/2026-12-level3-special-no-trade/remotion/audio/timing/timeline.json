@@ -1,0 +1,1117 @@
+{
+ "mode": "lesson",
+ "duration": 354.45,
+ "fps": 30,
+ "voice_src": "../../input/voice.mp3",
+ "voice_cut": 350.05,
+ "sfx": [
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 0.0
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 0.9,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_01_boom.wav",
+   "db": -11,
+   "t": 0.9
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 2.599
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 5.007
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 5.155
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 6.779
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 8.852
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 10.899
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 13.961
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 16.315,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_01_boom.wav",
+   "db": -12,
+   "t": 16.315
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 16.743
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 19.105
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 21.444
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 23.636
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 25.487
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 27.379
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 30.451
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 31.764
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 33.867
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 35.43
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 39.205
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 40.521
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 41.382
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_05_slide.wav",
+   "db": -13,
+   "t": 42.406
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 42.414
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 45.338
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 47.452
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 50.324
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 52.581
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 55.27
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 58.165
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 61.095
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 63.789
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 65.318
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 66.603
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 67.804
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 71.937
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 74.096
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 74.905,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_01_boom.wav",
+   "db": -12,
+   "t": 74.905
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 79.941
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 81.376
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 85.18
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 86.351
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 87.779
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 90.748
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 94.161
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 94.719
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 96.245
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 97.978
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 99.319
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_05_slide.wav",
+   "db": -13,
+   "t": 100.291
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 101.702
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 103.185
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 105.875
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 108.037
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 109.57
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 111.988
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 114.521
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 116.48
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 118.2
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 118.694
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 120.942
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 123.154
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 124.027
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 125.314
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 127.676
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 129.902
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 130.477
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 132.157
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 133.513
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 134.434
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 135.461
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 137.033
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 138.127
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 139.894
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 142.436,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_01_boom.wav",
+   "db": -12,
+   "t": 142.436
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 144.511
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 147.126
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 148.163
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 150.842
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_05_slide.wav",
+   "db": -13,
+   "t": 151.906
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 152.824
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 158.06
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 159.553
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 162.606
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 164.146
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 165.724
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 167.152
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 169.945
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 171.352
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 173.91
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 175.59
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 177.899
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 181.083
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 183.554
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 186.253
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 187.273
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 190.082,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_01_boom.wav",
+   "db": -12,
+   "t": 190.082
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 190.911
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 194.536
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 196.984
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 200.082
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 203.362
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 204.565
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 205.514
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 207.271
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 210.507
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 211.915
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 215.519
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 217.471
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 220.643
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 222.96
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 225.663
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 228.797
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 229.783
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 234.813
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 238.732
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 242.083
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 242.441
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 244.909
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 247.803
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 249.329
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_03_badge_pop.wav",
+   "db": -13,
+   "t": 251.866
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 253.58
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 255.76
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 258.344
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 262.176
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 262.473
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 264.881
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 266.88
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 269.668
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 274.358
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 275.758
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 276.701
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 280.244
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 280.907,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_01_boom.wav",
+   "db": -12,
+   "t": 280.907
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 284.499
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_05_correct.wav",
+   "db": -14,
+   "t": 285.995
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 289.456
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 291.428
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 292.918
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 294.38
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 295.944
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 297.645
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 299.419
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 300.997
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 302.471
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 303.814
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 305.427
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 308.593
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 311.771
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 315.047
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 315.41
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 317.855
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 318.911
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 321.305
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 322.654
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 326.78
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 329.838
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 332.829
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 334.903
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 336.864
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_02_tap_short.wav",
+   "db": -15,
+   "t": 339.734
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/click/click_01_tap.wav",
+   "db": -15,
+   "t": 342.895
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/whoosh/whoosh_01_soft.wav",
+   "db": -11,
+   "t": 344.479
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/riser/riser_02_short.wav",
+   "db": -9,
+   "t": 350.55,
+   "end": true
+  },
+  {
+   "type": "sample",
+   "file": "../../../brand/sfx/impact/impact_03_reverb_cut4s.wav",
+   "db": -9,
+   "t": 350.55
+  }
+ ],
+ "silences": [],
+ "music": {
+  "bpm": 80,
+  "sections": [
+   [
+    0.0,
+    1
+   ],
+   [
+    5.553,
+    2
+   ],
+   [
+    16.265,
+    1
+   ],
+   [
+    42.206,
+    2
+   ],
+   [
+    74.855,
+    3
+   ],
+   [
+    142.386,
+    1
+   ],
+   [
+    151.706,
+    2
+   ],
+   [
+    190.032,
+    3
+   ],
+   [
+    242.839,
+    2
+   ],
+   [
+    280.857,
+    1
+   ],
+   [
+    312.169,
+    2
+   ],
+   [
+    344.877,
+    1
+   ]
+  ],
+  "accents": [
+   0.9,
+   16.265,
+   74.855,
+   142.386,
+   190.032,
+   280.857,
+   344.877
+  ]
+ }
+}

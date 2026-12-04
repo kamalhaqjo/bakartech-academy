@@ -1,0 +1,51 @@
+{
+ "types": {
+  "typo": "تایپوگرافی سینمایی",
+  "scene": "صحنه‌سازی",
+  "info": "اینفوگرافیک",
+  "ui": "UI متحرک",
+  "object": "موشن‌گرافیک اشیا",
+  "chart": "چارت",
+  "cta": "CTA",
+  "brand": "پایان برند",
+  "recap": "مرور",
+  "map": "نقشه (map-route)",
+  "teardown": "کالبدشکافی (teardown)",
+  "stat": "نمودار مقایسه (stat-chart)",
+  "paper": "میز کاغذی (paper-desk)",
+  "preview": "پیش‌نمایش",
+  "title": "کارت فصل"
+ },
+ "count": {
+  "typo": 3,
+  "recap": 2,
+  "scene": 2,
+  "chart": 3,
+  "info": 1,
+  "paper": 4,
+  "object": 3,
+  "map": 1,
+  "ui": 1,
+  "teardown": 1,
+  "stat": 1,
+  "cta": 1,
+  "preview": 1,
+  "brand": 1
+ },
+ "seconds": {
+  "typo": 22.8,
+  "recap": 42.0,
+  "scene": 29.5,
+  "chart": 41.7,
+  "info": 14.0,
+  "paper": 61.3,
+  "object": 43.4,
+  "map": 8.4,
+  "ui": 5.0,
+  "teardown": 10.7,
+  "stat": 33.3,
+  "cta": 15.0,
+  "preview": 17.7,
+  "brand": 9.6
+ }
+}

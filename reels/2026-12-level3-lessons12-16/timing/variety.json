@@ -1,0 +1,36 @@
+{
+ "count": {
+  "typo": 12,
+  "scene": 11,
+  "info": 10,
+  "ui": 13,
+  "title": 5,
+  "chart": 9,
+  "map": 13,
+  "recap": 6,
+  "object": 10,
+  "paper": 16,
+  "stat": 13,
+  "teardown": 5,
+  "cta": 1,
+  "preview": 1,
+  "brand": 1
+ },
+ "seconds": {
+  "typo": 137.1,
+  "scene": 138.7,
+  "info": 150.4,
+  "ui": 197.7,
+  "title": 24.0,
+  "chart": 149.3,
+  "map": 184.7,
+  "recap": 127.1,
+  "object": 134.4,
+  "paper": 275.0,
+  "stat": 196.0,
+  "teardown": 97.4,
+  "cta": 13.9,
+  "preview": 9.8,
+  "brand": 8.9
+ }
+}

@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
-"""Writes PUBLISH.md for level 3, lessons 12 to 16 in one video (the last part of level 3), with the chapter times from remotion/src/shots.json,
-the Instagram part captions (the same cut points as tools/finish.sh), the Shorts captions (remotion/shorts.mjs), and, once the timing is
-real (shots.json not marked draft), the chapter block of input/youtube.json. Checks YouTube's limits (title 100 characters, description
-5000 bytes, tags 500 characters).  usage: publish.py"""
-import json, os, re
+"""Writes PUBLISH.md for level 3, lessons 12 to 16 in one video (the last part of level 3): the YouTube title, description (with the chapter
+times from remotion/src/shots.json), tags and pinned comment; the five chapter posts for Instagram and TikTok («سطح ۳ قسمت آخر – فصل N از ۵»,
+the same cuts as tools/finish.sh); the Shorts; the stories and the Telegram text; and the publish times (YouTube private, publishAt the day after
+the run at 20:00 Mecca time; Instagram and TikTok the same evening after YouTube; Shorts daily at 08:30 UTC from the next day). Once the timing is
+real (shots.json not marked draft) the description, with its chapters, and publishAt also go into input/youtube.json. Every text carries the
+warning «آموزش سود را تضمین نمی‌کند». Checks YouTube's limits (title 100 characters, description 5000 bytes, tags 500 characters).
+usage: publish.py [--day YYYY-MM-DD]   (--day: the YouTube publish day; default tomorrow)"""
+import datetime as dt, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); L = lambda *a: os.path.join(HERE, "..", *a)
 d = json.load(open(L("remotion", "src", "shots.json"), encoding="utf-8")); S = d["shots"]; F = {s["id"]: s["from"] for s in S}; DUR = d["duration"]; DRAFT = d.get("draft")
 mm = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+fa = lambda n: str(n).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
+WARN = "⚠️ فقط آموزشی است و توصیه‌ی مالی نیست؛ آموزش سود را تضمین نمی‌کند."
+# publish times: YouTube at 20:00 Mecca (UTC+3) = 17:00 UTC on the publish day
+day = dt.date.fromisoformat(sys.argv[sys.argv.index("--day") + 1]) if "--day" in sys.argv else dt.date.today() + dt.timedelta(days=1)
+at = lambda h, m=0, dd=0: dt.datetime(day.year, day.month, day.day, h, m, tzinfo=dt.timezone.utc) + dt.timedelta(days=dd)
+iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ"); mecca = lambda t: (t + dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
+YT_AT = at(17); IG_AT = [at(17, 30) + dt.timedelta(minutes=30 * k) for k in range(5)]; TT_AT = [at(17, 45) + dt.timedelta(minutes=30 * k) for k in range(5)]
+SH_AT = [at(8, 30, k + 1) for k in range(5)]
+
 CH = [(0, "شروع: ۵ درس آخر سطح ۳ در یک ویدیو"),
       (F["P005"], "فصل ۱: ورود دوباره یا انتقام؟ (۵ شرط)"), (F["P017"], "نشانه‌های معامله انتقامی"), (F["P020"], "مثال طلا: ورود دوباره درست"),
       (F["P033"], "فصل ۲: مدیریت معامله لحظه به لحظه (۴ لحظه)"), (F["P052"], "مثال داو جونز: یک معامله، ۴ لحظه"),
@@ -18,8 +30,10 @@ YT = json.load(open(L("input", "youtube.json"), encoding="utf-8"))
 TITLE = YT["title"]
 ALT = ["ورود دوباره، مدیریت معامله، مرور هفتگی، پراپ‌فرم و روال هفتگی | قسمت آخر سطح ۳", "روال کامل هفتگی یک معامله‌گر: ۵ درس آخر سطح ۳ در یک ویدیو | Bakartech"]
 DESC = re.sub(r"⏱️ فصل‌ها:\n.*?\n\n", lambda m: f"⏱️ فصل‌ها:\n{chapters}\n\n", YT["description"], count=1, flags=re.S)
+DESC = re.sub(r"⚠️[^\n]*", "⚠️ این ویدیو فقط آموزشی است و توصیه مالی نیست. معامله در بازارهای مالی ریسک دارد و آموزش سود را تضمین نمی‌کند.", DESC, count=1)
+assert "آموزش سود را تضمین نمی‌کند" in DESC
 TAGS = ", ".join(YT["tags"] + ["ورود دوباره بعد از استاپ", "مرور هفتگی", "حساب پراپ", "روال هفتگی ترید", "Bakartech"])
-HT = "#آموزش_ترید #مدیریت_معامله #روانشناسی_ترید #پراپ_فرم #Bakartech"
+HT = "#آموزش_ترید #مدیریت_معامله #روانشناسی_ترید #پراپ_فرم #کمال_حقجو"
 PIN = """✅ قسمت آخر سطح ۳ در یک نگاه:
 ۱) ورود دوباره فقط با ۵ شرط (سناریو معتبر · ساختار جدید · چک‌لیست از اول · داخل پنجره · حداکثر ۲ تلاش)؛ بقیه‌اش انتقام است.
 ۲) ۴ لحظه تصمیم: کمی ضرر ← هیچ کاری · ۱R ← حد ضرر روی ورود · ناحیه مهم ← بخشی ببند · نشانه خروج ← زودتر بیرون.
@@ -28,35 +42,86 @@ PIN = """✅ قسمت آخر سطح ۳ در یک نگاه:
 ۵) شنبه مرور و پلن · یکشنبه استراحت · دوشنبه تا جمعه آماده‌سازی، اجرا، ژورنال.
 
 👇 کدام فصل برایت مهم‌تر بود؟ و چه سؤالی داری؟"""
-if not DRAFT:                       # the real chapter times go into input/youtube.json (BUILD.md step 5)
-    YT["description"] = DESC; json.dump(YT, open(L("input", "youtube.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+if not DRAFT:                       # the real chapter times and the schedule go into input/youtube.json (BUILD.md step 5)
+    YT["description"] = DESC; YT["publishAt"] = iso(YT_AT)
+    json.dump(YT, open(L("input", "youtube.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
-# Instagram parts: the same greedy cuts as tools/finish.sh (under 175 s, a chapter card preferred in a part's last 55 s)
-cuts, a = [0.0], 0.0
-while DUR - a > 175:
-    starts = [s for s in S if a + 20 < s["from"] <= a + 175]
-    titles = [s for s in starts if s["type"] == "title" and s["from"] >= a + 120]
-    a = (titles[-1] if titles else starts[-1])["from"]; cuts.append(a)
-cuts.append(DUR); NP = len(cuts) - 1
-NAMES = {1: "ورود دوباره یا انتقام؟", 2: "مدیریت معامله لحظه به لحظه", 3: "مرور هفتگی ژورنال", 4: "پراپ‌فرم و پول واقعی", 5: "جمع‌بندی سطح ۳ و روال هفتگی"}
-chap_at = lambda t: max([0] + [k for k, i in ((1, "P005"), (2, "P033"), (3, "P058"), (4, "P083"), (5, "P103")) if F[i] <= t + 0.5])
-fa = lambda n: str(n).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
-def part_line(k, a, b):
-    c0, c1 = chap_at(a), chap_at(b - 1)
-    where = "شروع و " + NAMES[1] if c0 == 0 else NAMES[c0] if c0 == c1 else f"{NAMES[c0]} ← {NAMES[c1]}"
-    nxt = "قسمت بعد در پست بعد 👈" if k < NP else "کدام فصل برایت مهم‌تر بود؟ کامنت کن 👇"
-    return f"```\nقسمت {fa(k)} از {fa(NP)} | سطح ۳، قسمت آخر · {where} ({mm(b - a)})\n{nxt}\nBakartech | @kamalhaqjo\n{HT}\n```"
+# the five chapter posts (Instagram and TikTok): the cuts of tools/finish.sh
+B = [0, F["P033"], F["P058"], F["P083"], F["P103"], DUR]
+CP = [  # hook line, summary
+ ("حد ضررت خورد و دو دقیقه بعد قیمت همان جهتی رفت که گفته بودی… حالا چه می‌کنی؟",
+  "ورود دوباره یا انتقام؟ ورود دوباره‌ی برنامه‌ریزی‌شده ۵ شرط دارد: سناریو هنوز معتبر، ساختار جدید، چک‌لیست از اول، داخل پنجره زمانی و حداکثر ۲ تلاش. بقیه‌اش معامله انتقامی است؛ با یک مثال طلا."),
+ ("سخت‌ترین قسمت معامله، بعد از ورود شروع می‌شود.",
+  "مدیریت معامله لحظه به لحظه با ۴ لحظه تصمیم: کمی ضرر ← هیچ کاری، ۱R ← حد ضرر روی ورود، ناحیه مهم ← بخشی را ببند، نشانه خروج ← زودتر بیرون؛ با یک مثال داو جونز."),
+ ("ژورنالی که هیچ‌وقت دوباره خوانده نشود، فقط نصف کار است.",
+  "مرور هفتگی ژورنال: هر شنبه ۱ ساعت با ۵ سؤال؛ عددها بر حسب R، درصد معامله‌های طبق پلن، درستی پلن، اشتباه تکراری و یک قانون برای هفته بعد. یک چیز در هفته = ۵۲ بهبود در سال."),
+ ("بیشتر کسانی که در آزمون پراپ رد می‌شوند، تحلیلشان بد نبود؛ ریسکشان بد بود.",
+  "شرکت‌های تأمین سرمایه چطور کار می‌کنند، ۵ قانون برای آزمون (ریسک ۰٫۵٪، حد روزانه خودت، زمان را فراموش کن، فقط سیستم تست‌شده، شرایط را کامل بخوان) و چرا ضرر با پول واقعی بیشتر درد دارد."),
+ ("همه‌ی سطح ۳، روی یک برگه که هر هفته از آن استفاده می‌کنی.",
+  "جمع‌بندی سطح ۳ و روال کامل هفتگی: شنبه مرور و پلن هفتگی، یکشنبه استراحت، دوشنبه تا جمعه آماده‌سازی، اجرا در پنجره‌ها و ژورنال؛ و قانون‌هایی که هیچ روزی عوض نمی‌شوند."),
+]
+def ig(k):
+    h, s = CP[k]
+    return f"""```
+{h}
+🎯 سطح ۳ قسمت آخر – فصل {fa(k + 1)} از ۵
+
+{s}
+
+▶️ لینک ویدیوی کامل در یوتیوب (لینک در بیو)
+❤️ اگر مفید بود لایک کن و برای فصل بعد @kamalhaqjo را فالو کن.
+
+{WARN}
+{HT}
+@kamalhaqjo
+```"""
+def tt(k):
+    h, _ = CP[k]
+    return f"""```
+{h} 🎯 سطح ۳ قسمت آخر – فصل {fa(k + 1)} از ۵
+ویدیوی کامل در یوتیوب، لینک در بیو. لایک و فالو 👍
+{WARN}
+#آموزش_ترید #ترید #روانشناسی_ترید #فارکس #کمال_حقجو @kamalhaqjo
+```"""
+FULL_IG = f"""```
+قسمت آخر سطح ۳ 🎯 پنج درس در یک ویدیو.
+
+۱) ورود دوباره یا انتقام؟ ۵ شرط
+۲) مدیریت معامله: ۴ لحظه تصمیم
+۳) مرور هفتگی ژورنال با ۵ سؤال
+۴) پراپ‌فرم و روانشناسی پول واقعی
+۵) روال کامل هفتگی یک معامله‌گر
+
+▶️ لینک ویدیوی کامل در یوتیوب (لینک در بیو)
+❤️ لایک کن و @kamalhaqjo را فالو کن.
+
+{WARN}
+{HT}
+@kamalhaqjo
+```"""
 SH = [("معامله انتقامی؛ ۵ نشانه که باید دست نگه داری", "سطح ۳ · درس ۱۲"), ("هدف نخورده… اما وقت خروج است", "سطح ۳ · درس ۱۳"), ("یک چیز در هفته = ۵۲ بهبود در سال", "سطح ۳ · درس ۱۴"),
       ("چرا ضرر با پول واقعی بیشتر درد دارد؟", "سطح ۳ · درس ۱۵"), ("قانون‌هایی که هیچ روزی عوض نمی‌شوند", "سطح ۳ · درس ۱۶")]
-shorts = "\n".join(f"- `out/L3_lessons12-16_short{k + 1}_1080x1920.mp4` · {b}\n```\n{t} 🎯\nویدیوی کامل سطح ۳ در یوتیوب: لینک در بیو\nفقط آموزشی؛ توصیه‌ی سرمایه‌گذاری نیست.\n#Shorts {HT}\n```" for k, (t, b) in enumerate(SH))
+shorts = "\n".join(f"- `out/L3_lessons12-16_short{k + 1}_1080x1920.mp4` · {b} · انتشار {mecca(SH_AT[k])} به وقت مکه\n```\n{t} 🎯\nویدیوی کامل سطح ۳ در یوتیوب: لینک در توضیحات کانال\n{WARN}\n#Shorts {HT}\n```" for k, (t, b) in enumerate(SH))
+rows = "\n".join(f"| فصل {fa(k + 1)} | {mm(B[k + 1] - B[k])} | `out/L3_lessons12-16_chapter{k + 1}_1920x1080.mp4` | `../covers/2026-12-level3-lessons12-16-chapters/out/cover_chapter{k + 1}_1080x1920.png` | {mecca(IG_AT[k])} | {mecca(TT_AT[k])} |" for k in range(5))
 md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخر سطح ۳) - متن‌های انتشار (یوتیوب، اینستاگرام، تیک‌تاک، تلگرام)
 
-ویدیو: `out/L3_lessons12-16_youtube.mp4` (1920x1080، ۱۶:۹، {mm(DUR)}). با Remotion به سبک درس‌های ۱ تا ۱۱ سطح ۳ (همان موزیک، افکت‌ها و واترمارک @kamalhaqjo)؛ رنگ استاندارد (yuv420p، BT.709، محدوده‌ی TV)، پس همین یک فایل برای یوتیوب و اینستاگرام است.
+ویدیو: `out/L3_lessons12-16_youtube.mp4` (1920x1080، ۱۶:۹، {mm(DUR)}). با Remotion به سبک درس‌های ۱ تا ۱۱ سطح ۳ (همان موزیک، افکت‌ها و واترمارک @kamalhaqjo)؛ رنگ استاندارد (yuv420p، BT.709، محدوده‌ی TV).
 صدا: ۱۰ قسمت از History اکانت ElevenLabs (Adam - Deep English Story Voice، v3)، با ۰٫۶ ثانیه سکوت به هم وصل‌شده (`input/voice.mp3`)؛ در نسخه‌ی ویدیو «از آکادمیِ بکر تیک» بریده شده است.
-تامنیل یوتیوب: `out/thumbnail.jpg` (1280x720) · کاور یوتیوب: `../covers/2026-12-level3-lessons12-16-youtube/out/cover_youtube_1920x1080.png` · کاور ریلز: `../covers/2026-12-level3-lessons12-16-reels/out/cover_reels_1080x1920.png`.
-زیرنویس: `out/subtitles.srt` و `out/subtitles.vtt`.{chr(10) + chr(10) + '> زمان‌ها هنوز از متن تخمین زده شده‌اند (صدا نرسیده)؛ بعد از ساخت با صدا دوباره ساخته می‌شوند.' if DRAFT else ''}
+تامنیل یوتیوب: `out/thumbnail.jpg` (1280x720) · کاور ریلز ویدیوی کامل: `../covers/2026-12-level3-lessons12-16-reels/out/cover_reels_1080x1920.png` · کاور فصل‌ها: `../covers/2026-12-level3-lessons12-16-chapters/out/cover_chapterN_1080x1920.png`.
+زیرنویس: `out/subtitles.srt` و `out/subtitles.vtt`. استوری‌بورد: `DIRECTOR.md`.{chr(10) + chr(10) + '> زمان‌ها هنوز از متن تخمین زده شده‌اند (صدا نرسیده)؛ بعد از ساخت با صدا دوباره ساخته می‌شوند.' if DRAFT else ''}
+
+## زمان انتشار (به وقت مکه)
+
+| پلتفرم | زمان | UTC |
+|---|---|---|
+| یوتیوب (private، publishAt) | {mecca(YT_AT)} | {iso(YT_AT)} |
+| اینستاگرام، ۵ فصل | {mecca(IG_AT[0])} تا {mecca(IG_AT[-1])}، هر نیم ساعت یکی | {iso(IG_AT[0])} … |
+| تیک‌تاک، ۵ فصل | {mecca(TT_AT[0])} تا {mecca(TT_AT[-1])}، هر نیم ساعت یکی | {iso(TT_AT[0])} … |
+| شورت‌های یوتیوب | روزی یکی، از {mecca(SH_AT[0])} | {iso(SH_AT[0])} … |
 
 ## یوتیوب
+
+پلی‌لیست: سطح ۳ (`{YT.get('playlist_id') or 'PLB7Nj3fp34GY'}`). زیرنویس: `out/subtitles.srt` (فارسی).
 
 ### عنوان
 {TITLE}
@@ -80,33 +145,17 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 {PIN}
 ```
 
-## شورت‌ها (۵ تا، از هر فصل یکی، ۹:۱۶)
-{shorts}
-
 ## اینستاگرام
 
-ویدیو ۱۶:۹ و {mm(DUR)} است و همین فایل اصلی را اول آپلود کن. اگر اینستاگرام نپذیرفت، {fa(NP)} قسمت زیر سه دقیقه در همان اندازه آماده است (`out/L3_lessons12-16_instagram_part1..{NP}_1920x1080.mp4`).
+ویدیوی کامل {mm(DUR)} است و از سقف ۱۵ دقیقه‌ی ریلز بیشتر است، پس به‌جای تیزر، ۵ فصل جدا با عنوان «سطح ۳ قسمت آخر – فصل N از ۵» و کاور خودش منتشر می‌شود (۱۶:۹، بدون تغییر در تصویر). اگر جایی ویدیوی کامل پذیرفته شد، کاورش `cover_reels_1080x1920.png` و کپشنش این است:
 
-### کپشن (ویدیوی کامل)
-```
-قسمت آخر سطح ۳ 🎯 پنج درس در یک ویدیو:
+{FULL_IG}
 
-۱) ورود دوباره یا انتقام؟ ۵ شرط
-۲) مدیریت معامله: ۴ لحظه تصمیم
-۳) مرور هفتگی ژورنال با ۵ سؤال
-۴) پراپ‌فرم و روانشناسی پول واقعی
-۵) روال کامل هفتگی یک معامله‌گر
+| فصل | طول | فایل | کاور | اینستاگرام | تیک‌تاک |
+|---|---|---|---|---|---|
+{rows}
 
-کدام فصل برایت مهم‌تر بود؟ 👇
-
-فقط آموزشی؛ توصیه‌ی سرمایه‌گذاری نیست. سود تضمینی وجود ندارد.
-Bakartech | @kamalhaqjo
-
-{HT}
-```
-
-### کپشن {fa(NP)} قسمت (اگر ویدیوی کامل آپلود نشد)
-""" + "\n".join(part_line(k + 1, a, b) for k, (a, b) in enumerate(zip(cuts, cuts[1:]))) + f"""
+""" + "\n\n".join(f"### فصل {fa(k + 1)} از ۵\n{ig(k)}" for k in range(5)) + f"""
 
 ### استوری (۳ فریم، بعد از انتشار)
 ```
@@ -116,18 +165,13 @@ Bakartech | @kamalhaqjo
 ```
 
 ## تیک‌تاک
-```
-قسمت آخر سطح ۳ 🎯
-- بعد از استاپ: ورود دوباره فقط با ۵ شرط، نه از سر انتقام
-- در معامله: ۴ لحظه تصمیم را از قبل بنویس
-- هر شنبه: ۱ ساعت مرور و یک قانون برای هفته بعد
-- آزمون پراپ: ریسک ۰٫۵٪
 
-فقط آموزشی؛ توصیه‌ی سرمایه‌گذاری نیست.
-Bakartech | @kamalhaqjo
+ویدیوی کامل از سقف ۱۰ دقیقه‌ی آپلود بیشتر است، پس همان ۵ فصل با کاور عمودی هر فصل.
 
-{HT}
-```
+""" + "\n\n".join(f"### فصل {fa(k + 1)} از ۵\n{tt(k)}" for k in range(5)) + f"""
+
+## شورت‌ها (۵ تا، از هر فصل یکی، ۹:۱۶)
+{shorts}
 
 ## تلگرام (t.me/kamalhaqjo)
 ```
@@ -140,6 +184,7 @@ Bakartech | @kamalhaqjo
 - روال کامل هفتگی: شنبه مرور و پلن، یکشنبه استراحت، دوشنبه تا جمعه اجرا
 
 تماشا در یوتیوب: [لینک ویدیو]
+{WARN}
 Bakartech | @kamalhaqjo
 ```
 
@@ -152,4 +197,5 @@ open(L("PUBLISH.md"), "w", encoding="utf-8").write(md)
 assert len(TITLE) <= 100 and all(len(a) <= 100 for a in ALT), [len(TITLE)] + [len(a) for a in ALT]
 assert len(DESC.encode("utf-8")) <= 5000, len(DESC.encode("utf-8"))
 assert len(TAGS) <= 500, len(TAGS)
-print("PUBLISH.md", "(draft timing)" if DRAFT else "", len(TITLE), "title chars,", len(DESC.encode("utf-8")), "description bytes,", len(TAGS), "tag chars,", NP, "Instagram parts")
+assert md.count("آموزش سود را تضمین نمی‌کند") >= 1 + 1 + 5 + 5 + 5 + 1
+print("PUBLISH.md", "(draft timing)" if DRAFT else "", len(TITLE), "title chars,", len(DESC.encode("utf-8")), "description bytes,", len(TAGS), "tag chars; YouTube", iso(YT_AT))

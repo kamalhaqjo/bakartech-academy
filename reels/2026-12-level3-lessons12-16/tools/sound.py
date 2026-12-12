@@ -25,7 +25,7 @@ if "voice_splice" in tl:                                                # cut a 
 if "voice_cut" in tl:                                                   # mute the narration from a point on (a word read wrong), 80 ms fade
     c = int(round(tl["voice_cut"] * SR)); f = int(0.08 * SR)
     if c < len(v0): v0[c:c + f] *= np.linspace(1, 0, len(v0[c:c + f])); v0[c + f:] = 0
-lv0, _ = A.lufs(np.stack([v0, v0], 1)); g = float(np.clip(-15.4 - lv0, -6.0, 3.0)); v = v0 * DB(g)
+lv0, _ = A.lufs(np.stack([v0, v0], 1)); g = float(np.clip(-16.0 - lv0, -6.0, 3.0)); v = v0 * DB(g)
 assert np.abs(v).max() <= DB(-1.2), "voice would need limiting"
 voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
 

@@ -168,8 +168,10 @@ export function anaExec({ shot }) {
   const t = useT(), sp = e_(shot, 'sep', 0.6), a1 = e_(shot, 'a1', 2.4), a2 = e_(shot, 'a2', 4.4), wh = e_(shot, 'where', 6.2), split = ease(prog(t, sp, 1));
   const cell = (ok) => <div style={{ width: 60, height: 60, borderRadius: 30, background: ok ? C.green : C.red, ...center }}><Ico n={ok ? 'check' : 'cross'} s={40} c="#fff" sw={14} /></div>;
   const row = (at, a, e) => { const k = pop(t, at); return <div style={{ display: 'flex', gap: 120, ...center, opacity: k, transform: `translateY(${(1 - k) * 20}px)`, height: 110, ...glass('rgba(255,255,255,0.12)'), padding: '0 60px', direction: 'ltr' }}>{cell(a)}{cell(e)}</div>; };
+  // the two words come in large in the middle with the shot, and on «جدا» they split apart and rise to the top, over the rows (no empty hold before the rows)
+  const k0 = pop(t, 0.25);
   return <AbsoluteFill>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 170, ...center, gap: 120 * split + 60, direction: 'ltr' }}>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 170 + (1 - split) * 280, ...center, gap: 120 * split + 60, direction: 'ltr', opacity: k0, transform: `scale(${(1.5 - 0.5 * split) * (0.85 + 0.15 * k0)})` }}>
       <div style={{ ...glass(C.blue), padding: '16px 40px 22px', ...txt(44, 900, C.ink) }}>تحلیل</div><div style={{ ...glass(C.gold), padding: '16px 40px 22px', ...txt(44, 900, C.ink) }}>اجرا</div></div>
     <div style={{ position: 'absolute', left: 0, right: 0, top: 320, ...center, flexDirection: 'column', gap: 22 }}>{row(a1, true, false)}{row(a2, false, true)}</div>
     <div style={{ position: 'absolute', left: 1380, top: 340, ...txt(30, 800, C.mute), opacity: pop(t, a1), ...rtl }}>گاهی…</div>

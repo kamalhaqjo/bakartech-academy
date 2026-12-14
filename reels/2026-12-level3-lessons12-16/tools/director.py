@@ -53,10 +53,12 @@ for k, (sid, at, ty, comp, ev, extra) in enumerate(S):
     shots.append({"id": sid, "type": ty, "comp": comp, "cam": "push" if k % 2 == 0 else "pan", "from": t0, "to": round(t1, 3), "text": [], "ev": e, **x, "spoken": spoken})
 # QA of the full render (freezedetect n=0.003 d=3): these shots drew nothing until their first phrase, so the screen stayed empty for 3-5.6 s
 # while the voice ran. Their first element now comes in with the shot (0.7 s in); every later element stays on its phrase.
-EARLY = {"P004", "P011", "P030", "P035", "P065", "P070", "P076", "P077", "P084", "P088", "P095", "P100", "P121"}
+# P070 holds its first element until the second one at 5.4 s, so its first element comes at 2.4 s (no hold over 3 s on either side).
+EARLY = {"P004": 0.7, "P011": 0.7, "P030": 0.7, "P035": 0.7, "P065": 0.7, "P070": 2.4, "P076": 0.7, "P077": 0.7, "P084": 0.7, "P088": 0.7, "P095": 0.7,
+         "P100": 0.7, "P121": 0.7}
 for sh in shots:
     if sh["id"] in EARLY and sh["ev"]:
-        k0 = min(sh["ev"], key=sh["ev"].get); sh["ev"][k0] = min(sh["ev"][k0], 0.7)
+        k0 = min(sh["ev"], key=sh["ev"].get); sh["ev"][k0] = min(sh["ev"][k0], EARLY[sh["id"]])
 for a, b in zip(shots, shots[1:]):
     assert a["type"] != b["type"], f"{a['id']} and {b['id']} are both {a['type']}"
     assert b["from"] > a["from"] + 1.5, (a["id"], b["id"], b["from"] - a["from"])

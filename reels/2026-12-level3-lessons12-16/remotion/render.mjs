@@ -26,6 +26,18 @@ if (args.includes('--sheet')) {
     console.log(`${s.id} frame ${frame}: ${Date.now() - t0} ms`);
   }
   await browser.close({ silent: true });
+} else if (opt('--fix', null)) {
+  // --fix P004,P011 (after a QA fix to some shots): only those shots, each its own frame range of the full video, without audio -> out/fix_<id>.mp4,
+  // which tools/splice_fix.py puts back into out/l3_lessons12-16_raw.mp4 (with the new public/mix.wav)
+  const comp = await selectComposition({ serveUrl, id: 'L3Final', inputProps: { audio: false }, browserExecutable });
+  for (const id of opt('--fix', '').split(',')) {
+    const s = data.shots.find(x => x.id === id), range = [Math.round(s.from * data.fps), Math.round(s.to * data.fps) - 1], out = path.join(HERE, 'out', `fix_${id}.mp4`);
+    if (fs.existsSync(out)) { console.log(`${id} already rendered`); continue; }
+    await renderMedia({ composition: comp, serveUrl, codec: 'h264', crf: 18, pixelFormat: 'yuv420p', concurrency: Number(opt('--concurrency', 4)), browserExecutable,
+      muted: true, frameRange: range, inputProps: { audio: false }, outputLocation: out + '.tmp.mp4' });
+    fs.renameSync(out + '.tmp.mp4', out); console.log(`${id} frames ${range[0]}-${range[1]} done`);
+  }
+  console.log('done');
 } else {
   const parts = Number(opt('--parts', 1)), audio = parts === 1 && !args.includes('--test'), raw = path.join(HERE, 'out', 'l3_lessons12-16_raw.mp4');
   const comp = await selectComposition({ serveUrl, id: 'L3Final', inputProps: { audio }, browserExecutable }), N = comp.durationInFrames;

@@ -51,6 +51,12 @@ for k, (sid, at, ty, comp, ev, extra) in enumerate(S):
     x = dict(extra)
     if ty == "title": x.update({"name": CHAPTERS[x["n"] - 1], "lesson": LESSON[x["n"]]})
     shots.append({"id": sid, "type": ty, "comp": comp, "cam": "push" if k % 2 == 0 else "pan", "from": t0, "to": round(t1, 3), "text": [], "ev": e, **x, "spoken": spoken})
+# QA of the full render (freezedetect n=0.003 d=3): these shots drew nothing until their first phrase, so the screen stayed empty for 3-5.6 s
+# while the voice ran. Their first element now comes in with the shot (0.7 s in); every later element stays on its phrase.
+EARLY = {"P004", "P011", "P030", "P035", "P065", "P070", "P076", "P077", "P084", "P088", "P095", "P100", "P121"}
+for sh in shots:
+    if sh["id"] in EARLY and sh["ev"]:
+        k0 = min(sh["ev"], key=sh["ev"].get); sh["ev"][k0] = min(sh["ev"][k0], 0.7)
 for a, b in zip(shots, shots[1:]):
     assert a["type"] != b["type"], f"{a['id']} and {b['id']} are both {a['type']}"
     assert b["from"] > a["from"] + 1.5, (a["id"], b["id"], b["from"] - a["from"])

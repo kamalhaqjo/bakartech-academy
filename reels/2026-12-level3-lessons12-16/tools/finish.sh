@@ -10,7 +10,7 @@ RAW=remotion/out/l3_lessons12-16_raw.mp4 MAIN=out/L3_lessons12-16_youtube.mp4
 ENC="-c:v libx264 -preset medium -crf 18 -profile:v high -level:v 4.1 -r 30 -g 60 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -ar 48000 -movflags +faststart"
 mkdir -p out
 [ "$1" = "--parts" ] || ffmpeg -hide_banner -loglevel error -y -i $RAW -vf "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p" $ENC $MAIN || exit 1
-cp $MAIN remotion/public/main.mp4 || exit 1
+ln -f $MAIN remotion/public/main.mp4 2>/dev/null || cp $MAIN remotion/public/main.mp4 || exit 1   # a hard link where possible: no second copy on disk
 # the five chapters: from each chapter card to the next one (chapter 1 from the start, chapter 5 to the end)
 set -- $(python3 -c "
 import json

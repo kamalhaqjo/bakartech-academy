@@ -5,7 +5,7 @@ the same cuts as tools/finish.sh); the Shorts; the stories and the Telegram text
 the run at 20:00 Mecca time; Instagram and TikTok the same evening after YouTube; Shorts daily at 08:30 UTC from the next day). Once the timing is
 real (shots.json not marked draft) the description, with its chapters, and publishAt also go into input/youtube.json. Every text carries the
 warning «آموزش سود را تضمین نمی‌کند». Checks YouTube's limits (title 100 characters, description 5000 bytes, tags 500 characters).
-usage: publish.py [--day YYYY-MM-DD]   (--day: the YouTube publish day; default tomorrow)"""
+usage: publish.py [--day YYYY-MM-DD | --yt-at 2026-12-14T19:00:00Z]   (--day: the YouTube publish day at 20:00 Mecca, default tomorrow; --yt-at: an exact time)"""
 import datetime as dt, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); L = lambda *a: os.path.join(HERE, "..", *a)
 d = json.load(open(L("remotion", "src", "shots.json"), encoding="utf-8")); S = d["shots"]; F = {s["id"]: s["from"] for s in S}; DUR = d["duration"]; DRAFT = d.get("draft")
@@ -16,7 +16,10 @@ WARN = "⚠️ فقط آموزشی است و توصیه‌ی مالی نیست؛
 day = dt.date.fromisoformat(sys.argv[sys.argv.index("--day") + 1]) if "--day" in sys.argv else dt.date.today() + dt.timedelta(days=1)
 at = lambda h, m=0, dd=0: dt.datetime(day.year, day.month, day.day, h, m, tzinfo=dt.timezone.utc) + dt.timedelta(days=dd)
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ"); mecca = lambda t: (t + dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
-YT_AT = at(17); IG_AT = [at(17, 30) + dt.timedelta(minutes=30 * k) for k in range(5)]; TT_AT = [at(17, 45) + dt.timedelta(minutes=30 * k) for k in range(5)]
+YT_AT = at(17)
+if "--yt-at" in sys.argv:   # the real YouTube time (e.g. the owner asked to publish the same day): Instagram, TikTok and the Shorts follow it
+    YT_AT = dt.datetime.fromisoformat(sys.argv[sys.argv.index("--yt-at") + 1].replace("Z", "+00:00")); day = YT_AT.date()
+IG_AT = [YT_AT + dt.timedelta(minutes=30 + 30 * k) for k in range(5)]; TT_AT = [YT_AT + dt.timedelta(minutes=45 + 30 * k) for k in range(5)]
 SH_AT = [at(8, 30, k + 1) for k in range(5)]
 
 CH = [(0, "شروع: ۵ درس آخر سطح ۳ در یک ویدیو"),

@@ -22,6 +22,7 @@ def get(url, out=None):
         time.sleep(3 * (tries + 1))
     raise SystemExit(f"request failed: {url.split('?')[0]}")
 
+itext = lambda it: it.get("text") or " ".join(d.get("text", "") for d in (it.get("dialogue") or []))
 items, after = [], None
 while True:
     q = f"{API}/v1/history?page_size=1000" + (f"&start_after_history_item_id={after}" if after else "")
@@ -30,17 +31,17 @@ while True:
     after = d.get("last_history_item_id") or items[-1]["history_item_id"]
 print(f"{len(items)} history items")
 if "--list" in sys.argv:
-    for it in items[:60]: print(it["history_item_id"], time.strftime("%Y-%m-%d %H:%M", time.gmtime(it["date_unix"])), it.get("voice_name"), it.get("model_id"), fold(it.get("text", ""))[:60])
+    for it in items[:60]: print(it["history_item_id"], time.strftime("%Y-%m-%d %H:%M", time.gmtime(it["date_unix"])), it.get("voice_name"), it.get("model_id"), fold(itext(it))[:60])
     raise SystemExit(0)
 
 rec = {}
 for n in range(1, 11):
     want = fold(open(P("input", "parts", f"part{n:02d}.txt"), encoding="utf-8").read())
-    hits = sorted([it for it in items if fold(it.get("text", "")) == want], key=lambda it: -it["date_unix"])
+    hits = sorted([it for it in items if fold(itext(it)) == want], key=lambda it: -it["date_unix"])
     mp3 = P("input", "parts", f"part{n:02d}.mp3")
     if not hits: rec[n] = None; print(f"part{n:02d}: no exact match in the history"); continue
     it = hits[0]
-    rec[n] = {"id": it["history_item_id"], "date": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(it["date_unix"])), "voice": it.get("voice_name"),
+    rec[n] = {"id": it["history_item_id"], "date": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(it["date_unix"])), "voice": it.get("voice_name") or ((it.get("dialogue") or [{}])[0].get("voice_name")),
               "model": it.get("model_id"), "matches": len(hits), "settings": it.get("settings")}
     if os.path.exists(mp3) and os.path.getsize(mp3) > 10000: print(f"part{n:02d}: kept the file on disk"); continue
     get(f"{API}/v1/history/{it['history_item_id']}/audio", mp3 + ".tmp"); os.replace(mp3 + ".tmp", mp3)

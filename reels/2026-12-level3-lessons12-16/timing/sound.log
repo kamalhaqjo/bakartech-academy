@@ -1,0 +1,25 @@
+{
+ "mode": "lesson",
+ "total_s": 2009.71,
+ "voice_gain_db": -1.9,
+ "voice_peak_dbfs": -2.16,
+ "music": "original score (tools/music.py), ducked under the voice",
+ "voice_lufs": -16.0,
+ "music_lufs": -33.1,
+ "bed_lufs": -41.0,
+ "silences": [],
+ "sfx_count": {
+  "click_02_tap_short.wav": 205,
+  "riser_02_short.wav": 20,
+  "impact_01_boom.wav": 19,
+  "click_01_tap.wav": 181,
+  "whoosh_01_soft.wav": 99,
+  "whoosh_05_slide.wav": 8,
+  "click_03_badge_pop.wav": 81,
+  "click_05_correct.wav": 83,
+  "impact_03_reverb_cut4s.wav": 1
+ },
+ "sfx_dipped_max_db": -120.0,
+ "mix_sample_peak_dbfs": -1.590000033378601,
+ "mix_lufs": -16.0
+}

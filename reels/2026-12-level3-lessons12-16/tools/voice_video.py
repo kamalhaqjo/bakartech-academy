@@ -48,7 +48,9 @@ for n in range(2, 11):
         p10 = pieces(10); b = [i for i, (x, y, t) in enumerate(p10) if "آکادمی" in t or "اکادمی" in t or "بکر" in norm(t)]
         assert b and b[0] > 0, "brand line not found at the end of part 10"
         assert not re.search("مالی", p10[b[0]][2]), f"the brand shares a piece with «مالی»: {p10[b[0]][2]}"
-        end = p10[b[0] - 1][1] + 0.35; edit["cuts"].append({"part": 10, "from": round(end, 3), "to": "end", "text": p10[b[0]][2]}); a = a[:int(end * SR)]
+        j = b[0] - 1
+        while j > 0 and p10[j][1] - p10[j][0] < 0.25: j -= 1   # skip a breath or click between «مالی» and the brand
+        end = p10[j][1] + min(0.35, (p10[b[0]][0] - p10[j][1]) / 2); edit["cuts"].append({"part": 10, "from": round(end, 3), "to": "end", "text": p10[b[0]][2]}); a = a[:int(end * SR)]
     segs.append(fade(a))
 v = np.concatenate(segs)
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-c:a", "pcm_s16le", P("input", "voice_video.wav")], input=v.tobytes(), check=True)

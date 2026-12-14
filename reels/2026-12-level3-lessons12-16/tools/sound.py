@@ -27,33 +27,33 @@ if "voice_cut" in tl:                                                   # mute t
     if c < len(v0): v0[c:c + f] *= np.linspace(1, 0, len(v0[c:c + f])); v0[c + f:] = 0
 lv0, _ = A.lufs(np.stack([v0, v0], 1)); g = float(np.clip(-16.0 - lv0, -6.0, 3.0)); v = v0 * DB(g)
 assert np.abs(v).max() <= DB(-1.2), "voice would need limiting"
-voice = np.zeros(N); voice[:min(N, len(v))] = v[:N]
+F = np.float32                                                          # float32 buffers so a 30-minute lesson fits in memory
+voice = np.zeros(N, F); voice[:min(N, len(v))] = v[:N]; v_peak = float(np.abs(v).max()); del v0, v
 
 def env_follow(x, attack=0.06, release=0.5, thr_db=-50):
     hop = SR // 200; fr = x[: len(x) // hop * hop].reshape(-1, hop); e = np.sqrt((fr ** 2).mean(1)) + 1e-9; act = (20 * np.log10(e) > thr_db).astype(float)
     ka, kr = np.exp(-1 / (attack * 200)), np.exp(-1 / (release * 200)); y = 0.0; out = np.empty(len(act))
     for i, a in enumerate(act): k = ka if a > y else kr; y = k * y + (1 - k) * a; out[i] = y
-    return np.interp(np.arange(len(x)) / hop - 0.5, np.arange(len(out)), out)
+    return np.interp(np.arange(len(x)) / hop - 0.5, np.arange(len(out)), out).astype(F)
 
 # ---- bed: sub-bass hum (not music: no melody, no chords) ----
 t = np.arange(N) / SR
 lfo = 0.75 + 0.25 * np.sin(2 * np.pi * 0.045 * t + 1.0)
-hum = (np.sin(2 * np.pi * 41.2 * t) + 0.55 * np.sin(2 * np.pi * 55.0 * t + 0.7) + 0.18 * np.sin(2 * np.pi * 82.4 * t + 2.1)) * lfo
-room = sg.sosfilt(sg.butter(2, [70, 320], btype="band", fs=SR, output="sos"), rs.randn(N)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t))
-air = sg.sosfilt(sg.butter(2, 5000, btype="high", fs=SR, output="sos"), rs.randn(N)) * 0.04
-bedL = hum + 1.4 * room + air; bedR = hum + 1.4 * np.roll(room, 997) + np.roll(air, 1733)
-bed = np.stack([bedL, bedR], 1)
+hum = ((np.sin(2 * np.pi * 41.2 * t) + 0.55 * np.sin(2 * np.pi * 55.0 * t + 0.7) + 0.18 * np.sin(2 * np.pi * 82.4 * t + 2.1)) * lfo).astype(F); del lfo
+room = (sg.sosfilt(sg.butter(2, [70, 320], btype="band", fs=SR, output="sos"), rs.randn(N)) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t))).astype(F)
+air = (sg.sosfilt(sg.butter(2, 5000, btype="high", fs=SR, output="sos"), rs.randn(N)) * 0.04).astype(F)
+bed = np.empty((N, 2), F); bed[:, 0] = hum + 1.4 * room + air; bed[:, 1] = hum + 1.4 * np.roll(room, 997) + np.roll(air, 1733); del hum, room, air
 gain = (1.0 + (DB(-3.0) - 1.0) * env_follow(voice))
-fade = np.minimum(1, t / 1.5) * np.minimum(1, (total - t) / 2.5); gain = gain * fade
+gain *= (np.minimum(1, t / 1.5) * np.minimum(1, (total - t) / 2.5)).astype(F); del t
 for a, b in tl.get("silences", []):                                    # deliberate silence before a revealed truth
-    i0, i1 = int(a * SR), int(b * SR); r = int(0.08 * SR); w = np.ones(N)
-    w[i0:i1] = 0.0; w[max(0, i0 - r):i0] = np.linspace(1, 0, min(r, i0)); w[i1:i1 + r] = np.linspace(0, 1, len(w[i1:i1 + r])); gain = gain * w
-bed = bed * gain[:, None]; bed /= np.abs(bed).max()
+    i0, i1 = int(a * SR), int(b * SR); r = int(0.08 * SR); w = np.ones(N, F)
+    w[i0:i1] = 0.0; w[max(0, i0 - r):i0] = np.linspace(1, 0, min(r, i0)); w[i1:i1 + r] = np.linspace(0, 1, len(w[i1:i1 + r])); gain *= w; del w
+bed *= gain[:, None]; bed /= np.abs(bed).max(); del gain
 MUSIC = "music" in tl and os.path.exists(P("build", "music.wav"))
 lv, _ = A.lufs(np.stack([voice, voice], 1)); bi, _ = A.lufs(bed); bed *= DB((lv - (25.0 if MUSIC else 21.0)) - bi)   # well under the voice; sub-bass reads quiet on LUFS
-music = np.zeros((N, 2))
+music = np.zeros((N, 2), F)
 if MUSIC:
-    _, mu = wf.read(P("build", "music.wav")); mu = mu.astype(float) / 32768; music[:min(N, len(mu))] = mu[:N]
+    _, mu = wf.read(P("build", "music.wav")); mu = mu.astype(F) / 32768; music[:min(N, len(mu))] = mu[:N]
     mi, _ = A.lufs(music); music *= DB((lv - 12.0) - mi)                                                 # the score sits ~12 dB under the voice...
     music *= (1.0 + (DB(-6.0) - 1.0) * env_follow(voice, attack=0.08, release=0.8))[:, None]               # ...and dips 6 dB more while he speaks
 
@@ -103,7 +103,7 @@ def bounce(v=5.0):                                                      # rubber
     return x / np.abs(x).max() * DB(-23 + 20 * np.log10(np.clip(v / 8.0, 0.08, 1.0)))
 SYN = {"lock": lock, "click": click, "sweep": sweep, "ui": ui, "beep": beep, "glitch": glitch, "tick": lambda: A.tick(-27), "pop": A.pop, "ding": A.ding,
        "up": lambda: A.glide(420, 940, peak_db=-30), "down": lambda: A.glide(760, 300, peak_db=-30)}
-sfx = np.zeros((N, 2)); cnt = {}
+sfx = np.zeros((N, 2), F); cnt = {}
 for s in tl["sfx"]:
     ty = s["type"]; key = ty if ty != "sample" else os.path.basename(s["file"]); cnt[key] = cnt.get(key, 0) + 1
     if ty == "sample":
@@ -121,13 +121,14 @@ for s in tl["sfx"]:
 # the effects never push the voice over the ceiling: where voice + score + bed leave too little headroom, only the effects dip (10 ms windows,
 # a running minimum then a moving average, so the gain stays at or under what each sample allows and never clicks)
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
-base = np.stack([voice, voice], 1) + music + bed; W = int(0.01 * SR)
-head = np.clip(DB(-1.6) - np.abs(base), 0, None); need = np.abs(sfx)
-fxg = np.where(need > head, head / np.maximum(need, 1e-9), 1.0).min(1)
+music_lufs = A.lufs(music)[0] if MUSIC else None; bed_lufs = A.lufs(bed)[0]
+base = np.empty((N, 2), F); base[:, 0] = voice; base[:, 1] = voice; base += music; base += bed; del music, bed; W = int(0.01 * SR)
+head = DB(-1.6) - np.abs(base); np.clip(head, 0, None, out=head); need = np.abs(sfx)
+fxg = np.where(need > head, head / np.maximum(need, 1e-9), 1.0).min(1); del head, need
 fxg = uniform_filter1d(minimum_filter1d(fxg, 2 * W + 1), W + 1); sfx_cut = float(20 * np.log10(max(fxg.min(), 1e-6)))
-mix = base + sfx * fxg[:, None]; pk = np.abs(mix).max()
-rep = {"mode": tl["mode"], "total_s": total, "voice_gain_db": round(g, 2), "voice_peak_dbfs": round(20 * np.log10(np.abs(v).max()), 2), "music": "original score (tools/music.py), ducked under the voice" if MUSIC else "none (sound design only: sub-bass bed + HUD cues)", "voice_lufs": round(lv, 2),
-       **({"music_lufs": round(A.lufs(music)[0], 2)} if MUSIC else {}), "bed_lufs": round(A.lufs(bed)[0], 2), "silences": tl.get("silences", []), "sfx_count": cnt, "sfx_dipped_max_db": round(sfx_cut, 1), "mix_sample_peak_dbfs": round(20 * np.log10(pk), 2)}
-if pk > DB(-1.5): mix = mix * (DB(-1.5) / pk); rep["mix_scaled_to_peak_-1.5dBFS"] = True
+sfx *= fxg[:, None]; mix = base; mix += sfx; del sfx; pk = np.abs(mix).max()
+rep = {"mode": tl["mode"], "total_s": total, "voice_gain_db": round(g, 2), "voice_peak_dbfs": round(20 * np.log10(v_peak), 2), "music": "original score (tools/music.py), ducked under the voice" if MUSIC else "none (sound design only: sub-bass bed + HUD cues)", "voice_lufs": round(lv, 2),
+       **({"music_lufs": round(music_lufs, 2)} if MUSIC else {}), "bed_lufs": round(bed_lufs, 2), "silences": tl.get("silences", []), "sfx_count": cnt, "sfx_dipped_max_db": round(sfx_cut, 1), "mix_sample_peak_dbfs": round(20 * np.log10(pk), 2)}
+if pk > DB(-1.5): mix *= DB(-1.5) / pk; rep["mix_scaled_to_peak_-1.5dBFS"] = True
 rep["mix_lufs"] = round(A.lufs(mix)[0], 2)
-wf.write(P("build", "mix.wav"), SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16)); json.dump(rep, open(P("build", "audio_report.json"), "w"), indent=1); print(json.dumps(rep, indent=1))
+wf.write(P("build", "mix.wav"), SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16)); json.dump(rep, open(P("build", "audio_report.json"), "w"), indent=1, default=float); print(json.dumps(rep, indent=1, default=float))

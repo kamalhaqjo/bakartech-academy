@@ -12,10 +12,19 @@ norm = lambda s: re.sub(r"[\s‌،,.؟?!:؛«»]", "", s).replace("ي", "ی").re
 # global alignment (dynamic programming): split the clauses into len(A) consecutive runs so the characters Whisper heard are matched best;
 # a sentence whose transcript was cut short still gets its last clause, because the next sentence would match it even worse
 def matched(cand, heard): return sum(m.size for m in difflib.SequenceMatcher(None, norm(cand), heard, autojunk=False).get_matching_blocks())
-H = [norm(a["asr"]) for a in A]; NS, NC, MAXN = len(A), len(clauses), 40
+H = [norm(a["asr"]) for a in A]; NS, NC, MAXN = len(A), len(clauses), 16
+# a band keeps the search linear on long videos: sentence si can only start near the clause its share of the heard text points to
+cumH = [0]
+for h in H: cumH.append(cumH[-1] + len(h))
+cumC = [0]
+for c in clauses: cumC.append(cumC[-1] + len(norm(c)))
+import bisect
+near = lambda si: bisect.bisect_left(cumC, cumH[si] * cumC[-1] / max(1, cumH[-1]))
+BAND = 45
 best = {(0, 0): (0, None)}
 for si in range(NS):
-    for k in range(NC):
+    c0 = near(si)
+    for k in range(max(0, c0 - BAND), min(NC, c0 + BAND) + 1):
         if (si, k) not in best: continue
         for n in range(1, MAXN + 1):
             if k + n > NC: break

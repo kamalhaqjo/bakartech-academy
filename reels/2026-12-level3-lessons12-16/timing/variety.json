@@ -17,20 +17,20 @@
   "brand": 1
  },
  "seconds": {
-  "typo": 137.1,
-  "scene": 138.7,
-  "info": 150.4,
-  "ui": 197.7,
-  "title": 24.0,
-  "chart": 149.3,
-  "map": 184.7,
-  "recap": 127.1,
-  "object": 134.4,
-  "paper": 275.0,
-  "stat": 196.0,
-  "teardown": 97.4,
-  "cta": 13.9,
-  "preview": 9.8,
-  "brand": 8.9
+  "typo": 144.7,
+  "scene": 149.5,
+  "info": 158.8,
+  "ui": 212.8,
+  "title": 30.7,
+  "chart": 157.8,
+  "map": 205.7,
+  "recap": 152.6,
+  "object": 144.6,
+  "paper": 301.0,
+  "stat": 207.3,
+  "teardown": 111.6,
+  "cta": 12.7,
+  "preview": 10.3,
+  "brand": 9.5
  }
 }

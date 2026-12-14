@@ -523,7 +523,7 @@ export function Labels3() {
 // ---------- S34: one timeframe for the level and the candle ----------
 export function TfMatch() {
   const t = useT(), ev = useEv();
-  const pane = (x, k, tf, ok, many) => { const q = ent(t, ev(k), 0.55), n = many ? 26 : 6, cw = many ? 14 : 60;
+  const pane = (x, k, tf, ok, many) => { const q = ent(t, ev(k) - (ok ? 1.2 : 0), 0.55), n = many ? 26 : 6, cw = many ? 14 : 60;
     return <div style={{ position: 'absolute', left: x, top: 260, width: 760, height: 560, ...panel((ok ? C.green : C.red) + '88'), opacity: q, transform: `translateY(${(1 - q) * 30}px)` }}>
       <div style={{ position: 'absolute', right: 24, top: 20, display: 'flex', gap: 10, direction: 'ltr' }}>
         {['1H', tf].map((s, i) => <div key={i} style={{ padding: '4px 14px', borderRadius: 8, background: i ? (ok ? 'rgba(95,211,166,0.15)' : 'rgba(242,125,136,0.15)') : 'rgba(239,199,108,0.15)', color: i ? (ok ? C.green : C.red) : C.gold, fontFamily: NUM, fontWeight: 700, fontSize: 24 }}>{(i ? 'Candle ' : 'Level ') + s}</div>)}
@@ -538,10 +538,10 @@ export function TfMatch() {
     </div>; };
   return <>
     <Headline text="سطح و کندل از یک تایم فریم" at={0.25} y={124} size={42} />
-    {(() => { const a = mv(t, ev('same') - 0.2, 1.6), o = 1 - mv(t, ev('h1') - 0.3, 0.3);
-      const tag = (s, col, dx) => <div style={{ position: 'absolute', left: 960 + dx * (1 - a) * 260, top: 216, transform: `translate(${dx > 0 ? '0%' : '-100%'},-50%)`, padding: '6px 18px', borderRadius: 10, background: col + '22', border: `2px solid ${col}88`, color: col, fontFamily: NUM, fontWeight: 700, fontSize: 30, opacity: Math.min(1, a * 2) * o, whiteSpace: 'nowrap' }}>{s}</div>;
+    {(() => { const a = mv(t, 1.0, Math.max(1.6, ev('same') - 1.2)), o = 1 - mv(t, ev('h1') - 1.4, 0.3);
+      const tag = (s, col, dx) => <div style={{ position: 'absolute', left: 960 + dx * (40 + (1 - a) * 260), top: 228, transform: `translate(${dx > 0 ? '0%' : '-100%'},-50%)`, padding: '6px 18px', borderRadius: 10, background: col + '22', border: `2px solid ${col}88`, color: col, fontFamily: NUM, fontWeight: 700, fontSize: 30, opacity: Math.min(1, a * 2) * o, whiteSpace: 'nowrap' }}>{s}</div>;
       return <>{tag('Level 1H', C.gold, -1)}{tag('Candle 1H', C.green, 1)}
-        <div style={{ position: 'absolute', left: 960, top: 216, transform: 'translate(-50%,-50%)', fontFamily: NUM, fontWeight: 900, fontSize: 40, color: C.ink, opacity: mv(t, ev('same') + 1.2, 0.4) * o, padding: '0 10px' }}>=</div></>; })()}
+        <div style={{ position: 'absolute', left: 960, top: 228, transform: 'translate(-50%,-50%)', fontFamily: NUM, fontWeight: 900, fontSize: 40, color: C.ink, opacity: mv(t, ev('same'), 0.4) * o, padding: '0 10px' }}>=</div></>; })()}
     {pane(1000, 'h1', '1H', true, false)}
     {pane(160, 'm5', '5m', false, true)}
   </>;

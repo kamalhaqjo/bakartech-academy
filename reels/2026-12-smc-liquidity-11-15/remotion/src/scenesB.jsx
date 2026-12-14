@@ -234,7 +234,7 @@ export function Question() {
     <div style={{ fontFamily: FA, fontWeight: 900, fontSize: 60, color: C.gold }}>؟</div><div style={{ fontFamily: FA, fontWeight: 800, fontSize: 40, color: C.ink, whiteSpace: 'nowrap' }}>{s}</div></div>; };
   return <>
     <Chip text="احتمال، نه قانون قطعی" at={ev('p')} x={960} y={150} color={C.red} size={32} />
-    <div style={{ position: 'absolute', left: 230, top: 300, width: 480, height: 480, borderRadius: 240, ...panel(C.gold + '77'), opacity: ent(t, ev('p') + 0.7, 0.6) }}>
+    <div style={{ position: 'absolute', left: 230, top: 300, width: 480, height: 480, ...panel(C.gold + '77'), borderRadius: 240, opacity: ent(t, ev('p') + 0.7, 0.6) }}>
       <svg width={480} height={480}>
         {Array.from({ length: 24 }, (_, i) => <line key={i} x1={240} y1={30} x2={240} y2={i % 6 ? 46 : 62} stroke={C.gold} strokeOpacity={0.5} strokeWidth={2} transform={`rotate(${i * 15} 240 240)`} />)}
         <g transform={`rotate(${25 + sw} 240 240)`}><path d="M240,90 L262,240 L240,390 L218,240 Z" fill={C.gold} fillOpacity={0.85} /><path d="M240,240 L262,240 L240,390 L218,240 Z" fill={C.blue} /></g>

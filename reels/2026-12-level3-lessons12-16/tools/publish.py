@@ -133,7 +133,7 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 
 | پلتفرم | زمان | UTC |
 |---|---|---|
-| یوتیوب (private، publishAt) | {mecca(YT_AT)} | {iso(YT_AT)} |
+| یوتیوب (private تا publishAt، حالا public) | {mecca(YT_AT)} | {iso(YT_AT)} |
 | اینستاگرام، ۵ فصل | {mecca(IG_AT[0])} تا {mecca(IG_AT[-1])}، {IG_NOTE} | {iso(IG_AT[0])} … |
 | تیک‌تاک، ۵ فصل | {mecca(TT_AT[0])} تا {mecca(TT_AT[-1])}، هر نیم ساعت یکی | {iso(TT_AT[0])} … |
 | شورت‌های یوتیوب | روزی یکی، از {mecca(SH_AT[0])} | {iso(SH_AT[0])} … |

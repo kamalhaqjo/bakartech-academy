@@ -19,7 +19,7 @@
 | کجا | لینک | زمان (مکه) |
 |---|---|---|
 | یوتیوب، ویدیوی کامل | https://www.youtube.com/watch?v=YeLwL0m8_jE | 2026-12-14 22:30 |
-| تیک‌تاک، فصل ۱ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-13216957896993719846.mp4 | 2026-12-14 23:15 |
+| تیک‌تاک، فصل ۱ از ۵ (Metricool) | https://www.tiktok.com/@kamalhaqjo/video/7719255969787677960 | 2026-12-14 23:15 |
 | تیک‌تاک، فصل ۲ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-12751677275581237397.mp4 | 2026-12-14 23:45 |
 | تیک‌تاک، فصل ۳ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-10323090930030400515.mp4 | 2026-12-15 00:15 |
 | تیک‌تاک، فصل ۴ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-12617455799642589441.mp4 | 2026-12-15 00:45 |

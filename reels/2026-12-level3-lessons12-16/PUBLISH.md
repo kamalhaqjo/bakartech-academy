@@ -24,11 +24,16 @@
 | تیک‌تاک، فصل ۳ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-10323090930030400515.mp4 | 2026-12-15 00:15 |
 | تیک‌تاک، فصل ۴ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-12617455799642589441.mp4 | 2026-12-15 00:45 |
 | تیک‌تاک، فصل ۵ از ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-4088453737703535142.mp4 | 2026-12-15 01:15 |
-| شورت ۱ | https://www.youtube.com/watch?v=2mUUSdq0Llw | 2026-12-15 11:30 |
-| شورت ۲ | https://www.youtube.com/watch?v=fb3O3pBl4zc | 2026-12-16 11:30 |
-| شورت ۳ | https://www.youtube.com/watch?v=LFhkzILk1Cw | 2026-12-17 11:30 |
-| شورت ۴ | https://www.youtube.com/watch?v=NUo0efFI9DY | 2026-12-18 11:30 |
-| شورت ۵ | https://www.youtube.com/watch?v=Gh4OHMYKN9k | 2026-12-19 11:30 |
+| یوتیوب، شورت ۱ | https://www.youtube.com/watch?v=2mUUSdq0Llw | 2026-12-15 11:30 |
+| یوتیوب، شورت ۲ | https://www.youtube.com/watch?v=fb3O3pBl4zc | 2026-12-16 11:30 |
+| یوتیوب، شورت ۳ | https://www.youtube.com/watch?v=LFhkzILk1Cw | 2026-12-17 11:30 |
+| یوتیوب، شورت ۴ | https://www.youtube.com/watch?v=NUo0efFI9DY | 2026-12-18 11:30 |
+| یوتیوب، شورت ۵ | https://www.youtube.com/watch?v=Gh4OHMYKN9k | 2026-12-19 11:30 |
+| تیک‌تاک، شورت ۱ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-15798798983271286081.mp4 | 2026-12-15 11:45 |
+| تیک‌تاک، شورت ۲ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-11155766051321731603.mp4 | 2026-12-16 11:45 |
+| تیک‌تاک، شورت ۳ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-2938667372273157743.mp4 | 2026-12-17 11:45 |
+| تیک‌تاک، شورت ۴ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-4366844899593388562.mp4 | 2026-12-18 11:45 |
+| تیک‌تاک، شورت ۵ (Metricool) | فایل: https://static.metricool.com/planner/202612/7370774-file-1773413108117416360.mp4 | 2026-12-19 11:45 |
 | اینستاگرام | به vidIQ و Metricool وصل نیست؛ فایل‌ها و کپشن‌ها پایین همین صفحه آماده‌اند | - |
 
 ## یوتیوب

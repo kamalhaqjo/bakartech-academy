@@ -44,7 +44,8 @@ if os.path.exists(L("out", "uploaded.json")):
     def ts(z): return mecca(dt.datetime.fromisoformat(z.replace("Z", "+00:00")))
     rows = [f"| یوتیوب، ویدیوی کامل | {U['youtube']['url']} | {ts(U['youtube']['publishAt'])} |"]
     rows += [f"| تیک‌تاک، فصل {fa(t['part'])} از ۵ (Metricool) | فایل: {t['media']} | {ts(t['at'])} |" for t in U["tiktok"]]
-    rows += [f"| شورت {fa(s['n'])} | {s['url']} | {ts(s['publishAt'])} |" for s in U["shorts"]]
+    rows += [f"| یوتیوب، شورت {fa(s['n'])} | {s['url']} | {ts(s['publishAt'])} |" for s in U["shorts"]]
+    rows += [f"| تیک‌تاک، شورت {fa(t['n'])} (Metricool) | فایل: {t['media']} | {ts(t['at'])} |" for t in U.get("tiktok_shorts", [])]
     rows += ["| اینستاگرام | به vidIQ و Metricool وصل نیست؛ فایل‌ها و کپشن‌ها پایین همین صفحه آماده‌اند | - |"] if not U.get("instagram") else []
     UPLOADED = "\n### منتشرشده\n\n| کجا | لینک | زمان (مکه) |\n|---|---|---|\n" + "\n".join(rows) + "\n"
 HT = "#آموزش_ترید #مدیریت_معامله #روانشناسی_ترید #پراپ_فرم #کمال_حقجو"

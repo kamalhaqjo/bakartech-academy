@@ -38,7 +38,7 @@ DESC = re.sub(r"⚠️[^\n]*", "⚠️ این ویدیو فقط آموزشی ا�
 assert "آموزش سود را تضمین نمی‌کند" in DESC
 TAGS = ", ".join(YT["tags"] + ["ورود دوباره بعد از استاپ", "مرور هفتگی", "حساب پراپ", "روال هفتگی ترید", "Bakartech"])
 # what actually went out (out/uploaded.json, written after the uploads): the links, so this file is the one place to look
-UPLOADED = ""
+UPLOADED = ""; IG_NOTE = "هر نیم ساعت یکی"
 if os.path.exists(L("out", "uploaded.json")):
     U = json.load(open(L("out", "uploaded.json"), encoding="utf-8"))
     def ts(z): return mecca(dt.datetime.fromisoformat(z.replace("Z", "+00:00")))
@@ -47,6 +47,10 @@ if os.path.exists(L("out", "uploaded.json")):
     rows += [f"| یوتیوب، شورت {fa(s['n'])} | {s['url']} | {ts(s['publishAt'])} |" for s in U["shorts"]]
     rows += [f"| تیک‌تاک، شورت {fa(t['n'])} (Metricool) | فایل: {t['media']} | {ts(t['at'])} |" for t in U.get("tiktok_shorts", [])]
     rows += ["| اینستاگرام | به vidIQ و Metricool وصل نیست؛ فایل‌ها و کپشن‌ها پایین همین صفحه آماده‌اند | - |"] if not U.get("instagram") else []
+    if U.get("instagram"):   # the Reels as they really went out (vidIQ spaces them: chapter 1 the same night, then one a day)
+        IG_AT = [dt.datetime.fromisoformat(i["at"].replace("Z", "+00:00")) for i in U["instagram"]]
+        IG_NOTE = "فصل ۱ همان شب، بقیه روزی یکی"
+        rows += [f"| اینستاگرام، فصل {fa(i['part'])} از ۵ (vidIQ) | {i.get('url') or 'زمان‌بندی‌شده'} | {ts(i['at'])} |" for i in U["instagram"]]
     UPLOADED = "\n### منتشرشده\n\n| کجا | لینک | زمان (مکه) |\n|---|---|---|\n" + "\n".join(rows) + "\n"
 HT = "#آموزش_ترید #مدیریت_معامله #روانشناسی_ترید #پراپ_فرم #کمال_حقجو"
 PIN = """✅ قسمت آخر سطح ۳ در یک نگاه:
@@ -130,7 +134,7 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 | پلتفرم | زمان | UTC |
 |---|---|---|
 | یوتیوب (private، publishAt) | {mecca(YT_AT)} | {iso(YT_AT)} |
-| اینستاگرام، ۵ فصل | {mecca(IG_AT[0])} تا {mecca(IG_AT[-1])}، هر نیم ساعت یکی | {iso(IG_AT[0])} … |
+| اینستاگرام، ۵ فصل | {mecca(IG_AT[0])} تا {mecca(IG_AT[-1])}، {IG_NOTE} | {iso(IG_AT[0])} … |
 | تیک‌تاک، ۵ فصل | {mecca(TT_AT[0])} تا {mecca(TT_AT[-1])}، هر نیم ساعت یکی | {iso(TT_AT[0])} … |
 | شورت‌های یوتیوب | روزی یکی، از {mecca(SH_AT[0])} | {iso(SH_AT[0])} … |
 {UPLOADED}
@@ -162,7 +166,7 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 
 ## اینستاگرام
 
-ویدیوی کامل {mm(DUR)} است و از سقف ۱۵ دقیقه‌ی ریلز بیشتر است، پس به‌جای تیزر، ۵ فصل جدا با عنوان «سطح ۳ قسمت آخر – فصل N از ۵» و کاور خودش منتشر می‌شود (۱۶:۹، بدون تغییر در تصویر). اگر جایی ویدیوی کامل پذیرفته شد، کاورش `cover_reels_1080x1920.png` و کپشنش این است:
+ویدیوی کامل {mm(DUR)} است و از سقف ۱۵ دقیقه‌ی ریلز بیشتر است، پس به‌جای تیزر، ۵ فصل جدا با عنوان «سطح ۳ قسمت آخر – فصل N از ۵» و کاور خودش منتشر می‌شود (۱۶:۹، بدون تغییر در تصویر). سقف اینستاگرام ۱۰۰ مگابایت است، پس فصل ۱ و ۲ از `out/L3_lessons12-16_chapterN_ig_1920x1080.mp4` می‌روند (همان تصویر با بیت‌ریت کمتر). اگر جایی ویدیوی کامل پذیرفته شد، کاورش `cover_reels_1080x1920.png` و کپشنش این است:
 
 {FULL_IG}
 

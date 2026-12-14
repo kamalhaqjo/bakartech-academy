@@ -113,5 +113,41 @@
       "media": "https://static.metricool.com/planner/202612/7370774-file-1773413108117416360.mp4"
     }
   ],
-  "instagram": null
+  "instagram": [
+    {
+      "part": 1,
+      "at": "2026-12-14T20:06:00Z",
+      "url": null,
+      "vidiq_post": "1919905f-a91e-4595-8360-f2b41f9287d2",
+      "file": "out/L3_lessons12-16_chapter1_ig_1920x1080.mp4"
+    },
+    {
+      "part": 2,
+      "at": "2026-12-15T17:00:00Z",
+      "url": null,
+      "vidiq_post": "b00c9354-8a80-4c32-82c7-1fe30181cfa4",
+      "file": "out/L3_lessons12-16_chapter2_ig_1920x1080.mp4"
+    },
+    {
+      "part": 3,
+      "at": "2026-12-16T17:00:00Z",
+      "url": null,
+      "vidiq_post": "090080c0-398a-45c8-a6bd-768a8499a417",
+      "file": "out/L3_lessons12-16_chapter3_1920x1080.mp4"
+    },
+    {
+      "part": 4,
+      "at": "2026-12-17T17:00:00Z",
+      "url": null,
+      "vidiq_post": "12b1c202-b5a7-457d-a650-70785da63b6f",
+      "file": "out/L3_lessons12-16_chapter4_1920x1080.mp4"
+    },
+    {
+      "part": 5,
+      "at": "2026-12-18T17:00:00Z",
+      "url": null,
+      "vidiq_post": "ee583ad6-39bf-492d-898d-4649a0db3ee7",
+      "file": "out/L3_lessons12-16_chapter5_1920x1080.mp4"
+    }
+  ]
 }

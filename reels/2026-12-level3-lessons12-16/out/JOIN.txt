@@ -1,0 +1,6 @@
+L3_lessons12-16_youtube.mp4 (546906523 bytes, sha256 089898839ccca1d51e9fb592675cc15dfecfbc2de447afc2a865f63b041552ab) in 6 pieces, because GitHub refuses files over 100 MB.
+
+Windows (cmd, in this folder):
+  copy /b L3_lessons12-16_youtube.mp4.part00 + L3_lessons12-16_youtube.mp4.part01 + L3_lessons12-16_youtube.mp4.part02 + L3_lessons12-16_youtube.mp4.part03 + L3_lessons12-16_youtube.mp4.part04 + L3_lessons12-16_youtube.mp4.part05 L3_lessons12-16_youtube.mp4
+Mac / Linux:
+  cat L3_lessons12-16_youtube.mp4.part00 L3_lessons12-16_youtube.mp4.part01 L3_lessons12-16_youtube.mp4.part02 L3_lessons12-16_youtube.mp4.part03 L3_lessons12-16_youtube.mp4.part04 L3_lessons12-16_youtube.mp4.part05 > L3_lessons12-16_youtube.mp4

@@ -126,7 +126,7 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 
 ویدیو: `out/L3_lessons12-16_youtube.mp4` (1920x1080، ۱۶:۹، {mm(DUR)}). با Remotion به سبک درس‌های ۱ تا ۱۱ سطح ۳ (همان موزیک، افکت‌ها و واترمارک @kamalhaqjo)؛ رنگ استاندارد (yuv420p، BT.709، محدوده‌ی TV).
 صدا: ۱۰ قسمت از History اکانت ElevenLabs (Adam - Deep English Story Voice، v3)، با ۰٫۶ ثانیه سکوت به هم وصل‌شده (`input/voice.mp3`)؛ در نسخه‌ی ویدیو «از آکادمیِ بکر تیک» بریده شده است.
-تامنیل یوتیوب: `out/thumbnail.jpg` (1280x720) · کاور ریلز ویدیوی کامل: `../covers/2026-12-level3-lessons12-16-reels/out/cover_reels_1080x1920.png` · کاور فصل‌ها: `../covers/2026-12-level3-lessons12-16-chapters/out/cover_chapterN_1080x1920.png`.
+تامنیل یوتیوب: `out/thumbnail.jpg` (1280x720) · کاور ریلز ویدیوی کامل: `../covers/2026-12-level3-lessons12-16-reels/out/cover_reels_1080x1920.png` · کاور فصل‌ها: `../covers/2026-12-level3-lessons12-16-chapters/out/cover_chapterN_1080x1920.png` · کاور شورت‌ها: `../covers/2026-12-level3-lessons12-16-shorts/out/cover_shortN_1080x1920.png`.
 زیرنویس: `out/subtitles.srt` و `out/subtitles.vtt`. استوری‌بورد: `DIRECTOR.md`.{chr(10) + chr(10) + '> زمان‌ها هنوز از متن تخمین زده شده‌اند (صدا نرسیده)؛ بعد از ساخت با صدا دوباره ساخته می‌شوند.' if DRAFT else ''}
 
 ## زمان انتشار (به وقت مکه)

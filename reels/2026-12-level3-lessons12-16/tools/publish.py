@@ -31,11 +31,22 @@ CH = [(0, "شروع: ۵ درس آخر سطح ۳ در یک ویدیو"),
 chapters = "\n".join(f"{mm(t)} {n}" for t, n in CH)
 YT = json.load(open(L("input", "youtube.json"), encoding="utf-8"))
 TITLE = YT["title"]
+URL = YT.get("video_url") or "[لینک ویدیو]"   # the YouTube link once the video is uploaded (input/youtube.json video_url)
 ALT = ["ورود دوباره، مدیریت معامله، مرور هفتگی، پراپ‌فرم و روال هفتگی | قسمت آخر سطح ۳", "روال کامل هفتگی یک معامله‌گر: ۵ درس آخر سطح ۳ در یک ویدیو | Bakartech"]
 DESC = re.sub(r"⏱️ فصل‌ها:\n.*?\n\n", lambda m: f"⏱️ فصل‌ها:\n{chapters}\n\n", YT["description"], count=1, flags=re.S)
 DESC = re.sub(r"⚠️[^\n]*", "⚠️ این ویدیو فقط آموزشی است و توصیه مالی نیست. معامله در بازارهای مالی ریسک دارد و آموزش سود را تضمین نمی‌کند.", DESC, count=1)
 assert "آموزش سود را تضمین نمی‌کند" in DESC
 TAGS = ", ".join(YT["tags"] + ["ورود دوباره بعد از استاپ", "مرور هفتگی", "حساب پراپ", "روال هفتگی ترید", "Bakartech"])
+# what actually went out (out/uploaded.json, written after the uploads): the links, so this file is the one place to look
+UPLOADED = ""
+if os.path.exists(L("out", "uploaded.json")):
+    U = json.load(open(L("out", "uploaded.json"), encoding="utf-8"))
+    def ts(z): return mecca(dt.datetime.fromisoformat(z.replace("Z", "+00:00")))
+    rows = [f"| یوتیوب، ویدیوی کامل | {U['youtube']['url']} | {ts(U['youtube']['publishAt'])} |"]
+    rows += [f"| تیک‌تاک، فصل {fa(t['part'])} از ۵ (Metricool) | فایل: {t['media']} | {ts(t['at'])} |" for t in U["tiktok"]]
+    rows += [f"| شورت {fa(s['n'])} | {s['url']} | {ts(s['publishAt'])} |" for s in U["shorts"]]
+    rows += ["| اینستاگرام | به vidIQ و Metricool وصل نیست؛ فایل‌ها و کپشن‌ها پایین همین صفحه آماده‌اند | - |"] if not U.get("instagram") else []
+    UPLOADED = "\n### منتشرشده\n\n| کجا | لینک | زمان (مکه) |\n|---|---|---|\n" + "\n".join(rows) + "\n"
 HT = "#آموزش_ترید #مدیریت_معامله #روانشناسی_ترید #پراپ_فرم #کمال_حقجو"
 PIN = """✅ قسمت آخر سطح ۳ در یک نگاه:
 ۱) ورود دوباره فقط با ۵ شرط (سناریو معتبر · ساختار جدید · چک‌لیست از اول · داخل پنجره · حداکثر ۲ تلاش)؛ بقیه‌اش انتقام است.
@@ -104,7 +115,7 @@ FULL_IG = f"""```
 ```"""
 SH = [("معامله انتقامی؛ ۵ نشانه که باید دست نگه داری", "سطح ۳ · درس ۱۲"), ("هدف نخورده… اما وقت خروج است", "سطح ۳ · درس ۱۳"), ("یک چیز در هفته = ۵۲ بهبود در سال", "سطح ۳ · درس ۱۴"),
       ("چرا ضرر با پول واقعی بیشتر درد دارد؟", "سطح ۳ · درس ۱۵"), ("قانون‌هایی که هیچ روزی عوض نمی‌شوند", "سطح ۳ · درس ۱۶")]
-shorts = "\n".join(f"- `out/L3_lessons12-16_short{k + 1}_1080x1920.mp4` · {b} · انتشار {mecca(SH_AT[k])} به وقت مکه\n```\n{t} 🎯\nویدیوی کامل سطح ۳ در یوتیوب: لینک در توضیحات کانال\n{WARN}\n#Shorts {HT}\n```" for k, (t, b) in enumerate(SH))
+shorts = "\n".join(f"- `out/L3_lessons12-16_short{k + 1}_1080x1920.mp4` · {b} · انتشار {mecca(SH_AT[k])} به وقت مکه\n```\n{t} 🎯\nویدیوی کامل سطح ۳ در یوتیوب: {URL}\n{WARN}\n#Shorts {HT}\n```" for k, (t, b) in enumerate(SH))
 rows = "\n".join(f"| فصل {fa(k + 1)} | {mm(B[k + 1] - B[k])} | `out/L3_lessons12-16_chapter{k + 1}_1920x1080.mp4` | `../covers/2026-12-level3-lessons12-16-chapters/out/cover_chapter{k + 1}_1080x1920.png` | {mecca(IG_AT[k])} | {mecca(TT_AT[k])} |" for k in range(5))
 md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخر سطح ۳) - متن‌های انتشار (یوتیوب، اینستاگرام، تیک‌تاک، تلگرام)
 
@@ -121,7 +132,7 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 | اینستاگرام، ۵ فصل | {mecca(IG_AT[0])} تا {mecca(IG_AT[-1])}، هر نیم ساعت یکی | {iso(IG_AT[0])} … |
 | تیک‌تاک، ۵ فصل | {mecca(TT_AT[0])} تا {mecca(TT_AT[-1])}، هر نیم ساعت یکی | {iso(TT_AT[0])} … |
 | شورت‌های یوتیوب | روزی یکی، از {mecca(SH_AT[0])} | {iso(SH_AT[0])} … |
-
+{UPLOADED}
 ## یوتیوب
 
 پلی‌لیست: سطح ۳ (`{YT.get('playlist_id') or 'PLB7Nj3fp34GY'}`). زیرنویس: `out/subtitles.srt` (فارسی).
@@ -186,7 +197,7 @@ md = f"""# سطح ۳، درس ۱۲ تا ۱۶ در یک ویدیو (قسمت آخ
 - پراپ‌فرم و روانشناسی پول واقعی
 - روال کامل هفتگی: شنبه مرور و پلن، یکشنبه استراحت، دوشنبه تا جمعه اجرا
 
-تماشا در یوتیوب: [لینک ویدیو]
+تماشا در یوتیوب: {URL}
 {WARN}
 Bakartech | @kamalhaqjo
 ```

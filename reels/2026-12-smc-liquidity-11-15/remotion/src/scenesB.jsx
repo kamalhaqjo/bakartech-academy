@@ -234,7 +234,7 @@ export function Question() {
     <div style={{ fontFamily: FA, fontWeight: 900, fontSize: 60, color: C.gold }}>؟</div><div style={{ fontFamily: FA, fontWeight: 800, fontSize: 40, color: C.ink, whiteSpace: 'nowrap' }}>{s}</div></div>; };
   return <>
     <Chip text="احتمال، نه قانون قطعی" at={ev('p')} x={960} y={150} color={C.red} size={32} />
-    <div style={{ position: 'absolute', left: 230, top: 300, width: 480, height: 480, borderRadius: 240, ...panel(C.gold + '77'), opacity: ent(t, ev('know'), 0.6) }}>
+    <div style={{ position: 'absolute', left: 230, top: 300, width: 480, height: 480, borderRadius: 240, ...panel(C.gold + '77'), opacity: ent(t, ev('p') + 0.7, 0.6) }}>
       <svg width={480} height={480}>
         {Array.from({ length: 24 }, (_, i) => <line key={i} x1={240} y1={30} x2={240} y2={i % 6 ? 46 : 62} stroke={C.gold} strokeOpacity={0.5} strokeWidth={2} transform={`rotate(${i * 15} 240 240)`} />)}
         <g transform={`rotate(${25 + sw} 240 240)`}><path d="M240,90 L262,240 L240,390 L218,240 Z" fill={C.gold} fillOpacity={0.85} /><path d="M240,240 L262,240 L240,390 L218,240 Z" fill={C.blue} /></g>
@@ -332,18 +332,20 @@ export function DayCandle() {
   </>;
 }
 export function WeekCandle() {
-  const t = useT(), ev = useEv(), m = mv(t, ev('w'), 1.1), ln = mv(t, ev('w') + 1.0, 0.8);
+  const t = useT(), ev = useEv(), m = mv(t, ev('w'), 0.8), gone = mv(t, ev('w') + 0.55, 0.35), wk = mv(t, ev('w') + 0.6, 0.5), ln = mv(t, ev('w') + 1.0, 0.8);
   const D = [[680, 600, 380, 700], [600, 520, 470, 640], [520, 430, 340, 560], [430, 470, 400, 540], [470, 330, 300, 500]];
   return <>
     <Headline text="سقف و کف هفتهٔ قبل" at={ev('l2')} y={124} size={44} />
     <Panel at={0} x={160} y={220} w={1600} h={640} />
     <svg width={1920} height={1080} style={svgFull}>
-      {D.map(([o, c, h, l], i) => { const x = 360 + (i - 2) * 120 * (1 - m); return <g key={i} opacity={1 - m * 0.85}><SCandle x={x} o={o} c={c} h={h} l={l} w={60} /></g>; })}
-      <g opacity={m}><SCandle x={360} o={680} c={330} h={300} l={700} w={140} /></g>
-      <line x1={360} x2={360 + 1340 * ln} y1={300} y2={300} stroke={C.purple} strokeWidth={4} strokeDasharray="14 9" />
-      <line x1={360} x2={360 + 1340 * ln} y1={700} y2={700} stroke={C.purple} strokeWidth={4} strokeDasharray="14 9" />
+      {/* the five days come in one by one (Monday to Friday), then slide together and fade into the weekly candle */}
+      {D.map(([o, c, h, l], i) => { const x = 460 + (i - 2) * 110 * (1 - m), k = ent(t, 0.7 + i * 0.6, 0.5); return <g key={i} opacity={k * (1 - gone)} transform={`translate(0,${(1 - k) * 18})`}><SCandle x={x} o={o} c={c} h={h} l={l} w={60} /></g>; })}
+      {D.map((_, i) => <text key={'d' + i} x={460 + (i - 2) * 110} y={742} textAnchor="middle" fill={C.mute} opacity={ent(t, 0.8 + i * 0.6, 0.5) * (1 - m)} fontFamily={FA} fontWeight={700} fontSize={24}>{['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'][i]}</text>)}
+      <g opacity={wk} transform={`translate(460,500) scale(1,${0.6 + 0.4 * wk}) translate(-460,-500)`}><SCandle x={460} o={680} c={330} h={300} l={700} w={140} /></g>
+      <line x1={460} x2={460 + 1240 * ln} y1={300} y2={300} stroke={C.purple} strokeWidth={4} strokeDasharray="14 9" />
+      <line x1={460} x2={460 + 1240 * ln} y1={700} y2={700} stroke={C.purple} strokeWidth={4} strokeDasharray="14 9" />
     </svg>
-    <Txt at={0.2} x={360} y={790} size={28} color={C.mute}>۵ روز ← یک کندل هفتگی</Txt>
+    <Txt at={0.2} x={460} y={805} size={28} color={C.mute}>۵ روز ← یک کندل هفتگی</Txt>
     <Txt at={ev('w') + 1.2} x={1700} y={265} anchor="right" size={32} color={C.purple}>سقف هفتهٔ قبل</Txt>
     <Txt at={ev('w') + 1.3} x={1700} y={740} anchor="right" size={32} color={C.purple}>کف هفتهٔ قبل</Txt>
   </>;
@@ -409,14 +411,14 @@ export function Clocks() {
 // ---------- S62: a separate colour for the time levels ----------
 export function Colors() {
   const t = useT(), ev = useEv();
-  const pane = (x, k, ok, lines, title) => { const q = ent(t, ev(k), 0.55); return <div style={{ position: 'absolute', left: x, top: 250, width: 760, height: 560, ...panel((ok ? C.green : C.red) + '88'), opacity: q, transform: `translateY(${(1 - q) * 30}px)` }}>
-    <svg width={760} height={560} style={{ position: 'absolute', inset: 0 }}>{lines.map(([y, c, w, d], i) => <line key={i} x1={40} x2={40 + 680 * mv(t, ev(k) + 0.2 + i * 0.1, 0.6)} y1={y} y2={y} stroke={c} strokeWidth={w} strokeDasharray={d ? '14 9' : 'none'} />)}</svg>
+  const pane = (x, k, ok, lines, title, e0 = null, st = 0.1, dl = 0.6) => { const a0 = e0 == null ? ev(k) : e0, q = ent(t, a0, 0.55); return <div style={{ position: 'absolute', left: x, top: 250, width: 760, height: 560, ...panel((ok ? C.green : C.red) + '88'), opacity: q, transform: `translateY(${(1 - q) * 30}px)` }}>
+    <svg width={760} height={560} style={{ position: 'absolute', inset: 0 }}>{lines.map(([y, c, w, d], i) => <line key={i} x1={40} x2={40 + 680 * mv(t, a0 + 0.2 + i * st, dl)} y1={y} y2={y} stroke={c} strokeWidth={w} strokeDasharray={d ? '14 9' : 'none'} />)}</svg>
     <div style={{ position: 'absolute', left: 26, top: 18 }}><Mark kind={ok ? 'tick' : 'cross'} at={ev(k) + 0.6} x={32} y={32} size={60} /></div>
-    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 24, textAlign: 'center', fontFamily: FA, fontWeight: 900, fontSize: 36, color: ok ? C.green : C.red }}>{title}</div></div>; };
+    <div style={{ position: 'absolute', left: 0, right: 0, bottom: 24, textAlign: 'center', fontFamily: FA, fontWeight: 900, fontSize: 36, color: ok ? C.green : C.red, opacity: ent(t, ev(k), 0.45) }}>{title}</div></div>; };
   const G = C.gold, Bl = C.blue, Pu = C.purple;
   return <>
-    <Txt at={ev('mix')} x={960} y={150} size={40} color={C.red} weight={900}>اشتباه رایج: سطح‌های زمانی و ساختاری قاطی</Txt>
-    {pane(1000, 'same', false, [[110, G, 3], [170, G, 3], [230, G, 3], [300, G, 3], [350, G, 3], [410, G, 3]], 'همه یک رنگ')}
+    <Txt at={0.3} x={960} y={150} size={40} color={C.red} weight={900}>اشتباه رایج: سطح‌های زمانی و ساختاری قاطی</Txt>
+    {pane(1000, 'same', false, [[110, G, 3], [170, G, 3], [230, G, 3], [300, G, 3], [350, G, 3], [410, G, 3]], 'همه یک رنگ', 1.6, Math.max(0.3, (ev('mix') - 2.4) / 6), 0.9)}
     {pane(160, 'sep', true, [[110, G, 5], [170, Pu, 3.5, 1], [230, Bl, 2.5], [300, Pu, 3.5, 1], [350, Bl, 2.5], [410, G, 5]], 'سطح‌های زمانی، رنگ جدا')}
     <div style={{ position: 'absolute', left: 540, top: 850, transform: 'translateX(-50%)', display: 'flex', gap: 26, direction: 'rtl', fontFamily: FA, fontWeight: 800, fontSize: 26, opacity: ent(t, ev('sep') + 0.8, 0.5) }}>
       <span style={{ color: G }}>— ساختار</span><span style={{ color: Bl }}>— داخلی</span><span style={{ color: Pu }}>- - زمانی</span></div>

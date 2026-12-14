@@ -537,7 +537,11 @@ export function TfMatch() {
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 30, textAlign: 'center', fontFamily: FA, fontWeight: 800, fontSize: 34, color: ok ? C.green : C.red, direction: 'rtl' }}>{ok ? 'سطح ۱ ساعته، کندل ۱ ساعته' : 'سطح ۱ ساعته، کندل ۵ دقیقه‌ای'}</div>
     </div>; };
   return <>
-    <Headline text="سطح و کندل از یک تایم فریم" at={ev('same')} y={124} size={42} />
+    <Headline text="سطح و کندل از یک تایم فریم" at={0.25} y={124} size={42} />
+    {(() => { const a = mv(t, ev('same') - 0.2, 1.6), o = 1 - mv(t, ev('h1') - 0.3, 0.3);
+      const tag = (s, col, dx) => <div style={{ position: 'absolute', left: 960 + dx * (1 - a) * 260, top: 216, transform: `translate(${dx > 0 ? '0%' : '-100%'},-50%)`, padding: '6px 18px', borderRadius: 10, background: col + '22', border: `2px solid ${col}88`, color: col, fontFamily: NUM, fontWeight: 700, fontSize: 30, opacity: Math.min(1, a * 2) * o, whiteSpace: 'nowrap' }}>{s}</div>;
+      return <>{tag('Level 1H', C.gold, -1)}{tag('Candle 1H', C.green, 1)}
+        <div style={{ position: 'absolute', left: 960, top: 216, transform: 'translate(-50%,-50%)', fontFamily: NUM, fontWeight: 900, fontSize: 40, color: C.ink, opacity: mv(t, ev('same') + 1.2, 0.4) * o, padding: '0 10px' }}>=</div></>; })()}
     {pane(1000, 'h1', '1H', true, false)}
     {pane(160, 'm5', '5m', false, true)}
   </>;

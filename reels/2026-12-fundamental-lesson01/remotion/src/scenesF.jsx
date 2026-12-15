@@ -561,7 +561,7 @@ export function SnowRoad() {
       <div style={{ fontFamily: FA, fontWeight: 800, fontSize: 30, color: C.mute }}>پیش‌بینی هوا</div>
       <Icon name="snow" size={130} color={C.blue} at={0.4} sw={3} />
       <div style={{ fontFamily: FA, fontWeight: 900, fontSize: 40, color: C.ink }}>برف سنگین</div>
-      <div style={{ fontFamily: NUM, fontWeight: 600, fontSize: 30, color: C.mute }}>-8°</div>
+      <div style={{ fontFamily: NUM, fontWeight: 600, fontSize: 30, color: C.mute, direction: 'ltr', unicodeBidi: 'isolate' }}>−8°</div>
     </div>
     <Mark kind="cross" at={fc + 0.3} x={460} y={260} size={90} />
     <div style={{ position: 'absolute', left: 0, right: 0, top: 150, ...center, gap: 18, direction: 'rtl', opacity: ent(t, ev('cal'), 0.5) }}>

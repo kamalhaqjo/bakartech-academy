@@ -1,0 +1,90 @@
+{
+ "1": {
+  "file": "out/clips/Fund_L1_clip01_1080x1920.mp4",
+  "cover": "out/clips/Fund_L1_clip01_cover.jpg",
+  "hook": "چارت درست بود، اما یک خبر همه‌چیز را عوض کرد",
+  "series": "تحلیل فاندامنتال · درس ۱",
+  "segs": [
+   [
+    0.0,
+    106.665
+   ]
+  ],
+  "sentences": [
+   [
+    0,
+    20
+   ]
+  ],
+  "speech_s": 106.67,
+  "total_s": 110.17,
+  "bytes": 30717481,
+  "subtitle_events": 217
+ },
+ "2": {
+  "file": "out/clips/Fund_L1_clip02_1080x1920.mp4",
+  "cover": "out/clips/Fund_L1_clip02_cover.jpg",
+  "hook": "خبرهای مهم دقیقاً ساعت ترید ما می‌آیند",
+  "series": "تحلیل فاندامنتال · درس ۱",
+  "segs": [
+   [
+    107.646,
+    176.797
+   ]
+  ],
+  "sentences": [
+   [
+    21,
+    36
+   ]
+  ],
+  "speech_s": 69.15,
+  "total_s": 72.67,
+  "bytes": 19111948,
+  "subtitle_events": 142
+ },
+ "3": {
+  "file": "out/clips/Fund_L1_clip03_1080x1920.mp4",
+  "cover": "out/clips/Fund_L1_clip03_cover.jpg",
+  "hook": "حد ضررت در لحظهٔ خبر جای دیگری اجرا می‌شود",
+  "series": "تحلیل فاندامنتال · درس ۱",
+  "segs": [
+   [
+    177.36,
+    222.777
+   ]
+  ],
+  "sentences": [
+   [
+    37,
+    43
+   ]
+  ],
+  "speech_s": 45.42,
+  "total_s": 48.93,
+  "bytes": 13284190,
+  "subtitle_events": 94
+ },
+ "4": {
+  "file": "out/clips/Fund_L1_clip04_1080x1920.mp4",
+  "cover": "out/clips/Fund_L1_clip04_cover.jpg",
+  "hook": "دو اشتباه که تریدرها با خبر می‌کنند",
+  "series": "تحلیل فاندامنتال · درس ۱",
+  "segs": [
+   [
+    265.947,
+    328.262
+   ]
+  ],
+  "sentences": [
+   [
+    56,
+    68
+   ]
+  ],
+  "speech_s": 62.31,
+  "total_s": 65.81,
+  "bytes": 18467410,
+  "subtitle_events": 130
+ }
+}

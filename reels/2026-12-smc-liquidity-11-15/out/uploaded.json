@@ -2,13 +2,15 @@
  "youtube": {
   "url": "https://www.youtube.com/watch?v=0Qxf7GPuRBo",
   "publishAt": "2026-12-15T11:00:00Z",
-  "vidiq_post": "10df5a5f-3353-447a-82ce-88fbc11da60c"
+  "vidiq_post": "10df5a5f-3353-447a-82ce-88fbc11da60c",
+  "note": "public since 2026-12-15T11:00:00Z"
  },
  "instagram": [
   {
    "part": 1,
    "at": "2026-12-15T14:30:00Z",
-   "vidiq_post": "ea8fae39-8bdd-48f6-9b43-450bb8f6a5cd"
+   "vidiq_post": "ea8fae39-8bdd-48f6-9b43-450bb8f6a5cd",
+   "url": "https://www.instagram.com/reel/Dg-P49xB1M3/"
   },
   {
    "part": 2,
@@ -34,8 +36,9 @@
  "tiktok": [
   {
    "part": 1,
-   "at": "2026-12-15T15:30:00Z",
-   "metricool_id": 469510443
+   "at": "2026-12-15T15:04:00Z",
+   "metricool_id": 469605074,
+   "url": "https://www.tiktok.com/@kamalhaqjo/video/7719548546533444884"
   },
   {
    "part": 2,

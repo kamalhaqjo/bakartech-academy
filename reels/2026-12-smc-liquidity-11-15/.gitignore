@@ -2,3 +2,6 @@ input/voice_video.wav
 remotion/audio/build/
 out/*_youtube.mp4
 out/SMC_liquidity_part?_1920x1080.mp4
+clips/tmp/
+out/clips/*.mp4
+timing/*.log

@@ -1,0 +1,238 @@
+{
+ "1": {
+  "file": "out/clips/SMC_liquidity_clip01_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip01_cover.jpg",
+  "hook": "بالای سقف‌ها چه پنهان است؟",
+  "series": "اسمارت مانی · درس ۱۱",
+  "segs": [
+   [
+    0.0,
+    14.838
+   ],
+   [
+    80.734,
+    178.045
+   ]
+  ],
+  "sentences": [
+   [
+    0,
+    4
+   ],
+   [
+    23,
+    42
+   ]
+  ],
+  "speech_s": 112.15,
+  "total_s": 115.68,
+  "bytes": 31029923,
+  "subtitle_events": 222
+ },
+ "2": {
+  "file": "out/clips/SMC_liquidity_clip02_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip02_cover.jpg",
+  "hook": "سه قانون علامت‌گذاری نقدینگی",
+  "series": "اسمارت مانی · درس ۱۱",
+  "segs": [
+   [
+    209.277,
+    301.736
+   ]
+  ],
+  "sentences": [
+   [
+    49,
+    70
+   ]
+  ],
+  "speech_s": 92.46,
+  "total_s": 95.97,
+  "bytes": 25563042,
+  "subtitle_events": 183
+ },
+ "3": {
+  "file": "out/clips/SMC_liquidity_clip03_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip03_cover.jpg",
+  "hook": "جاروکردن نقدینگی یا شکست واقعی؟",
+  "series": "اسمارت مانی · درس ۱۲",
+  "segs": [
+   [
+    304.494,
+    412.251
+   ]
+  ],
+  "sentences": [
+   [
+    72,
+    96
+   ]
+  ],
+  "speech_s": 107.76,
+  "total_s": 111.27,
+  "bytes": 27752998,
+  "subtitle_events": 227
+ },
+ "4": {
+  "file": "out/clips/SMC_liquidity_clip04_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip04_cover.jpg",
+  "hook": "بعد از جاروکردن چه می‌شود؟",
+  "series": "اسمارت مانی · درس ۱۲",
+  "segs": [
+   [
+    426.101,
+    522.193
+   ]
+  ],
+  "sentences": [
+   [
+    100,
+    123
+   ]
+  ],
+  "speech_s": 96.09,
+  "total_s": 99.6,
+  "bytes": 25672565,
+  "subtitle_events": 178
+ },
+ "5": {
+  "file": "out/clips/SMC_liquidity_clip05_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip05_cover.jpg",
+  "hook": "نقدینگی داخلی و خارجی چیست؟",
+  "series": "اسمارت مانی · درس ۱۳",
+  "segs": [
+   [
+    525.28,
+    631.754
+   ]
+  ],
+  "sentences": [
+   [
+    125,
+    142
+   ]
+  ],
+  "speech_s": 106.47,
+  "total_s": 109.97,
+  "bytes": 28597188,
+  "subtitle_events": 214
+ },
+ "6": {
+  "file": "out/clips/SMC_liquidity_clip06_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip06_cover.jpg",
+  "hook": "داخلی و خارجی را این‌طور بکش",
+  "series": "اسمارت مانی · درس ۱۳",
+  "segs": [
+   [
+    632.051,
+    733.412
+   ]
+  ],
+  "sentences": [
+   [
+    143,
+    161
+   ]
+  ],
+  "speech_s": 101.36,
+  "total_s": 104.87,
+  "bytes": 27078743,
+  "subtitle_events": 198
+ },
+ "7": {
+  "file": "out/clips/SMC_liquidity_clip07_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip07_cover.jpg",
+  "hook": "سه سطحی که همه می‌بینند",
+  "series": "اسمارت مانی · درس ۱۴",
+  "segs": [
+   [
+    736.25,
+    808.58
+   ],
+   [
+    903.474,
+    920.571
+   ]
+  ],
+  "sentences": [
+   [
+    163,
+    174
+   ],
+   [
+    194,
+    196
+   ]
+  ],
+  "speech_s": 89.43,
+  "total_s": 92.97,
+  "bytes": 24084204,
+  "subtitle_events": 180
+ },
+ "8": {
+  "file": "out/clips/SMC_liquidity_clip08_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip08_cover.jpg",
+  "hook": "مثال: جاروکردن در باز شدن نیویورک",
+  "series": "اسمارت مانی · درس ۱۴",
+  "segs": [
+   [
+    809.219,
+    902.749
+   ]
+  ],
+  "sentences": [
+   [
+    175,
+    193
+   ]
+  ],
+  "speech_s": 93.53,
+  "total_s": 97.03,
+  "bytes": 26286503,
+  "subtitle_events": 216
+ },
+ "9": {
+  "file": "out/clips/SMC_liquidity_clip09_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip09_cover.jpg",
+  "hook": "روال شش‌قدمی قبل از نیویورک",
+  "series": "اسمارت مانی · درس ۱۵",
+  "segs": [
+   [
+    932.23,
+    1008.82
+   ]
+  ],
+  "sentences": [
+   [
+    200,
+    217
+   ]
+  ],
+  "speech_s": 76.59,
+  "total_s": 80.1,
+  "bytes": 25308946,
+  "subtitle_events": 146
+ },
+ "10": {
+  "file": "out/clips/SMC_liquidity_clip10_1080x1920.mp4",
+  "cover": "out/clips/SMC_liquidity_clip10_cover.jpg",
+  "hook": "کل فصل نقدینگی در پنج جمله",
+  "series": "اسمارت مانی · درس ۱۵",
+  "segs": [
+   [
+    1009.21,
+    1104.87
+   ]
+  ],
+  "sentences": [
+   [
+    218,
+    237
+   ]
+  ],
+  "speech_s": 95.66,
+  "total_s": 99.17,
+  "bytes": 25871861,
+  "subtitle_events": 189
+ }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- The three still cards of a vertical clip (1080x1920), drawn by cards.mjs from window.CARD:
+     layout: the frame the 16:9 video sits in (hook title on top, the video slot, the logo and the part label);
+     cover:  Kamal's photo in the gold circle + the hook title (Reels cover, also the clip's first frames);
+     end:    «ویدیوی کامل در یوتیوب: Kamalhaqjo» + «فالو کن برای قسمت بعد». Colours: the Smart Money palette. -->
+<style>
+@font-face { font-family: Vz; font-weight: 700; src: url(../../brand/fonts/Vazirmatn-Bold.ttf); }
+@font-face { font-family: Vz; font-weight: 800; src: url(../../brand/fonts/Vazirmatn-ExtraBold.ttf); }
+@font-face { font-family: Vz; font-weight: 900; src: url(../../brand/fonts/Vazirmatn-Black.ttf); }
+:root { --bg: #081525; --panel: #10243B; --gold: #EFC76C; --blue: #63BEEF; --ink: #F1F5FB; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#card { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Vz, sans-serif; color: var(--ink);
+  background: radial-gradient(ellipse 120% 70% at 50% 42% in oklch, #14304d 0%, #0c1d33 38%, #081525 66%, #040b15 100%); }
+.grain { position: absolute; inset: 0; opacity: .05; mix-blend-mode: screen; }
+.grid { position: absolute; inset: 0; opacity: .05;
+  background-image: linear-gradient(#63BEEF 1px, transparent 1px), linear-gradient(90deg, #63BEEF 1px, transparent 1px); background-size: 72px 72px; }
+.pill { position: absolute; display: flex; align-items: center; gap: 14px; border-radius: 999px; padding: 10px 26px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)); border: 1.5px solid rgba(255,255,255,.16);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+.handle { font-family: Inter, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .2px; direction: ltr; }
+.part { font-weight: 800; font-size: 34px; color: var(--blue); }
+.series { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 700; font-size: 36px; color: #9DB4CC; }
+.hook { position: absolute; left: 50px; right: 50px; text-align: center; text-wrap: balance; font-weight: 900; line-height: 1.32;
+  background: linear-gradient(180deg, #FFEBB0 0%, #EFC76C 48%, #C9963A 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,.55)); }
+.slot { position: absolute; left: 0; width: 1080px; background: #050c16; }
+.slot::before, .slot::after { content: ''; position: absolute; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold) 18%, #FFE6A0 50%, var(--gold) 82%, transparent); }
+.slot::before { top: -3px; } .slot::after { bottom: -3px; }
+.slotglow { position: absolute; left: 40px; right: 40px; border-radius: 40px; box-shadow: 0 0 120px rgba(99,190,239,.18); }
+.brand { position: absolute; left: 44px; bottom: 40px; font-family: Inter, sans-serif; font-weight: 700; font-size: 28px; color: rgba(241,245,251,.35); direction: ltr; }
+.ring { position: absolute; border-radius: 50%; padding: 12px; background: conic-gradient(from 210deg, #9C7A1E, #FFE6A0, #EFC76C, #B8892E, #FFE6A0, #9C7A1E);
+  box-shadow: 0 0 0 6px rgba(8,21,37,.9), 0 0 90px rgba(239,199,108,.35), 0 30px 80px rgba(0,0,0,.6); }
+.ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 6px solid #081525; }
+.yt { width: 96px; height: 68px; border-radius: 20px; background: #FF0033; position: relative; box-shadow: 0 10px 30px rgba(255,0,51,.35); }
+.yt::after { content: ''; position: absolute; left: 38px; top: 20px; border-left: 28px solid #fff; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+.cta { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: 999px; padding: 18px 54px 24px; font-weight: 900; font-size: 58px; color: #1b1203;
+  background: linear-gradient(180deg, #FFE9A6, #EFC76C 55%, #C9963A); box-shadow: 0 18px 50px rgba(239,199,108,.35); }
+.center { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 22px; }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script>
+const fa = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const grain = '<svg class="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function hookSize(t, big) { const n = t.length; return big ? (n > 30 ? 82 : n > 22 ? 92 : 100) : (n > 30 ? 74 : n > 22 ? 82 : 90); }
+const C = JSON.parse(new URLSearchParams(location.search).get('c'));
+const el = document.getElementById('card');
+const part = `قسمت ${fa(C.n)} از ${fa(C.m)}`;
+if (C.type === 'layout') {
+  el.innerHTML = grain + `<div class="grid"></div>
+    <div class="pill" style="left:40px; top:70px; direction:ltr"><img src="assets/kamal_logo.png" style="height:62px"><span class="handle">@kamalhaqjo</span></div>
+    <div class="pill" style="right:40px; top:80px"><span class="part">${part}</span></div>
+    <div class="series" style="top:${C.seriesY}px">${esc(C.series)}</div>
+    <div class="hook" id="hook" style="top:${C.hookY}px; font-size:${hookSize(C.hook, false)}px">${esc(C.hook)}</div>
+    <div class="slotglow" style="top:${C.vy}px; height:${C.vh}px"></div>
+    <div class="slot" style="top:${C.vy}px; height:${C.vh}px"></div>
+    <div style="position:absolute; left:0; right:0; top:${C.barY}px; height:8px; background:rgba(255,255,255,.08)"></div>
+    <div class="brand">Bakartech</div>`;
+} else if (C.type === 'cover') {
+  el.innerHTML = grain + `<div class="grid"></div>
+    <div class="center" style="top:120px; direction:ltr"><img src="assets/kamal_logo.png" style="height:110px"><span class="handle" style="font-size:40px">@kamalhaqjo</span></div>
+    <div class="ring" style="left:${540 - 290}px; top:330px; width:580px; height:580px"><img src="${C.photo}"></div>
+    <div class="center" style="top:960px"><div class="pill" style="position:relative"><span class="part" style="font-size:38px">${part} · ${esc(C.series)}</span></div></div>
+    <div class="hook" style="top:1080px; font-size:${hookSize(C.hook, true)}px">${esc(C.hook)}</div>
+    <div class="center" style="top:1560px; gap:18px; direction:rtl"><div class="yt" style="transform:scale(.7)"></div><span style="font-weight:800; font-size:38px; color:#C9D6E4">ویدیوی کامل در یوتیوب</span></div>
+    <div class="brand">Bakartech</div>`;
+} else if (C.type === 'end') {
+  el.innerHTML = grain + `<div class="grid"></div>
+    <div class="center" style="top:300px"><img src="assets/kamal_logo.png" style="height:200px"></div>
+    <div class="center" style="top:620px"><div class="yt"></div><span style="font-weight:900; font-size:66px">ویدیوی کامل در یوتیوب</span></div>
+    <div class="center" style="top:740px"><span style="font-family:Inter, sans-serif; font-weight:800; font-size:92px; color:var(--gold); direction:ltr; letter-spacing:.5px">Kamalhaqjo</span></div>
+    <div style="position:absolute; left:240px; right:240px; top:930px; height:2px; background:linear-gradient(90deg, transparent, rgba(239,199,108,.6), transparent)"></div>
+    <div class="cta" style="top:1010px">فالو کن برای قسمت بعد</div>
+    <div class="center" style="top:1190px"><span class="handle" style="font-size:44px; color:#C9D6E4">@kamalhaqjo</span></div>
+    <div class="center" style="top:1290px"><span style="font-weight:700; font-size:34px; color:#7f95ad">${esc(C.series)}</span></div>
+    <div class="brand">Bakartech</div>`;
+}
+window.READY = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))))
+  .then(() => { const h = document.getElementById('hook'); return h ? { hookBottom: h.getBoundingClientRect().bottom, hookLines: Math.round(h.getBoundingClientRect().height / (parseFloat(getComputedStyle(h).fontSize) * 1.32)) } : {}; });
+</script>
+</body>
+</html>

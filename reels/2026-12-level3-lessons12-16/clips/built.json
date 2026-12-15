@@ -1,0 +1,400 @@
+{
+ "1": {
+  "file": "out/clips/L3_final_clip01_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip01_cover.jpg",
+  "hook": "حد ضررت خورد؛ دوباره وارد شوی؟",
+  "series": "سطح ۳ · درس ۱۲",
+  "segs": [
+   [
+    52.096,
+    77.774
+   ],
+   [
+    115.363,
+    190.567
+   ]
+  ],
+  "sentences": [
+   [
+    11,
+    16
+   ],
+   [
+    24,
+    39
+   ]
+  ],
+  "speech_s": 100.88,
+  "total_s": 104.4,
+  "bytes": 27721577,
+  "subtitle_events": 192
+ },
+ "2": {
+  "file": "out/clips/L3_final_clip02_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip02_cover.jpg",
+  "hook": "پنج نشانهٔ معاملهٔ انتقامی",
+  "series": "سطح ۳ · درس ۱۲",
+  "segs": [
+   [
+    190.744,
+    236.942
+   ],
+   [
+    357.383,
+    370.037
+   ]
+  ],
+  "sentences": [
+   [
+    40,
+    50
+   ],
+   [
+    86,
+    88
+   ]
+  ],
+  "speech_s": 58.85,
+  "total_s": 62.4,
+  "bytes": 16043620,
+  "subtitle_events": 112
+ },
+ "3": {
+  "file": "out/clips/L3_final_clip03_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip03_cover.jpg",
+  "hook": "بیست دقیقه صبر، به جای انتقام",
+  "series": "سطح ۳ · درس ۱۲",
+  "segs": [
+   [
+    237.049,
+    355.263
+   ]
+  ],
+  "sentences": [
+   [
+    51,
+    84
+   ]
+  ],
+  "speech_s": 118.21,
+  "total_s": 121.71,
+  "bytes": 33596164,
+  "subtitle_events": 228
+ },
+ "4": {
+  "file": "out/clips/L3_final_clip04_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip04_cover.jpg",
+  "hook": "قبل از ورود، این‌ها را بنویس",
+  "series": "سطح ۳ · درس ۱۳",
+  "segs": [
+   [
+    420.571,
+    490.671
+   ]
+  ],
+  "sentences": [
+   [
+    102,
+    120
+   ]
+  ],
+  "speech_s": 70.1,
+  "total_s": 73.6,
+  "bytes": 18600161,
+  "subtitle_events": 147
+ },
+ "5": {
+  "file": "out/clips/L3_final_clip05_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip05_cover.jpg",
+  "hook": "معامله رفت به ضرر؛ چه کنی؟",
+  "series": "سطح ۳ · درس ۱۳",
+  "segs": [
+   [
+    492.517,
+    588.915
+   ]
+  ],
+  "sentences": [
+   [
+    122,
+    137
+   ]
+  ],
+  "speech_s": 96.4,
+  "total_s": 99.9,
+  "bytes": 26533420,
+  "subtitle_events": 207
+ },
+ "6": {
+  "file": "out/clips/L3_final_clip06_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip06_cover.jpg",
+  "hook": "کی بخشی از سود را ببندی؟",
+  "series": "سطح ۳ · درس ۱۳",
+  "segs": [
+   [
+    590.94,
+    680.096
+   ]
+  ],
+  "sentences": [
+   [
+    139,
+    157
+   ]
+  ],
+  "speech_s": 89.16,
+  "total_s": 92.67,
+  "bytes": 23603603,
+  "subtitle_events": 184
+ },
+ "7": {
+  "file": "out/clips/L3_final_clip07_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip07_cover.jpg",
+  "hook": "یک معامله، چهار لحظهٔ تصمیم",
+  "series": "سطح ۳ · درس ۱۳",
+  "segs": [
+   [
+    680.31,
+    754.963
+   ]
+  ],
+  "sentences": [
+   [
+    158,
+    172
+   ]
+  ],
+  "speech_s": 74.65,
+  "total_s": 78.17,
+  "bytes": 23016502,
+  "subtitle_events": 151
+ },
+ "8": {
+  "file": "out/clips/L3_final_clip08_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip08_cover.jpg",
+  "hook": "ژورنالی که نخوانی، دفتر خاطرات است",
+  "series": "سطح ۳ · درس ۱۴",
+  "segs": [
+   [
+    806.547,
+    909.974
+   ]
+  ],
+  "sentences": [
+   [
+    179,
+    202
+   ]
+  ],
+  "speech_s": 103.43,
+  "total_s": 106.93,
+  "bytes": 26195707,
+  "subtitle_events": 203
+ },
+ "9": {
+  "file": "out/clips/L3_final_clip09_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip09_cover.jpg",
+  "hook": "مهم‌ترین عدد هفته، سود نیست",
+  "series": "سطح ۳ · درس ۱۴",
+  "segs": [
+   [
+    912.355,
+    977.702
+   ]
+  ],
+  "sentences": [
+   [
+    204,
+    225
+   ]
+  ],
+  "speech_s": 65.35,
+  "total_s": 68.85,
+  "bytes": 17672221,
+  "subtitle_events": 123
+ },
+ "10": {
+  "file": "out/clips/L3_final_clip10_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip10_cover.jpg",
+  "hook": "هر هفته فقط یک قانون تازه",
+  "series": "سطح ۳ · درس ۱۴",
+  "segs": [
+   [
+    980.152,
+    1058.05
+   ]
+  ],
+  "sentences": [
+   [
+    227,
+    249
+   ]
+  ],
+  "speech_s": 77.9,
+  "total_s": 81.4,
+  "bytes": 20498686,
+  "subtitle_events": 157
+ },
+ "11": {
+  "file": "out/clips/L3_final_clip11_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip11_cover.jpg",
+  "hook": "نمونهٔ واقعی یک مرور هفتگی",
+  "series": "سطح ۳ · درس ۱۴",
+  "segs": [
+   [
+    1058.27,
+    1141.26
+   ]
+  ],
+  "sentences": [
+   [
+    250,
+    276
+   ]
+  ],
+  "speech_s": 82.99,
+  "total_s": 86.5,
+  "bytes": 21913228,
+  "subtitle_events": 147
+ },
+ "12": {
+  "file": "out/clips/L3_final_clip12_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip12_cover.jpg",
+  "hook": "چرا بیشتر آزمون‌های پراپ رد می‌شوند؟",
+  "series": "سطح ۳ · درس ۱۵",
+  "segs": [
+   [
+    1196.88,
+    1210.53
+   ],
+   [
+    1291.38,
+    1325.67
+   ]
+  ],
+  "sentences": [
+   [
+    289,
+    292
+   ],
+   [
+    314,
+    323
+   ]
+  ],
+  "speech_s": 47.94,
+  "total_s": 51.5,
+  "bytes": 12700232,
+  "subtitle_events": 90
+ },
+ "13": {
+  "file": "out/clips/L3_final_clip13_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip13_cover.jpg",
+  "hook": "پراپ‌فرم دقیقاً چطور کار می‌کند؟",
+  "series": "سطح ۳ · درس ۱۵",
+  "segs": [
+   [
+    1236.73,
+    1290.83
+   ]
+  ],
+  "sentences": [
+   [
+    297,
+    313
+   ]
+  ],
+  "speech_s": 54.1,
+  "total_s": 57.6,
+  "bytes": 14888567,
+  "subtitle_events": 106
+ },
+ "14": {
+  "file": "out/clips/L3_final_clip14_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip14_cover.jpg",
+  "hook": "پنج قانون قبولی در آزمون پراپ",
+  "series": "سطح ۳ · درس ۱۵",
+  "segs": [
+   [
+    1326.24,
+    1431.31
+   ]
+  ],
+  "sentences": [
+   [
+    324,
+    347
+   ]
+  ],
+  "speech_s": 105.07,
+  "total_s": 108.57,
+  "bytes": 27136575,
+  "subtitle_events": 206
+ },
+ "15": {
+  "file": "out/clips/L3_final_clip15_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip15_cover.jpg",
+  "hook": "ضرر با پول واقعی، دردناک‌تر است",
+  "series": "سطح ۳ · درس ۱۵",
+  "segs": [
+   [
+    1436.54,
+    1535.42
+   ]
+  ],
+  "sentences": [
+   [
+    350,
+    371
+   ]
+  ],
+  "speech_s": 98.88,
+  "total_s": 102.38,
+  "bytes": 25042650,
+  "subtitle_events": 197
+ },
+ "16": {
+  "file": "out/clips/L3_final_clip16_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip16_cover.jpg",
+  "hook": "روال هفتگی یک تریدر حرفه‌ای",
+  "series": "سطح ۳ · درس ۱۶",
+  "segs": [
+   [
+    1688.99,
+    1795.0
+   ]
+  ],
+  "sentences": [
+   [
+    411,
+    439
+   ]
+  ],
+  "speech_s": 106.01,
+  "total_s": 109.51,
+  "bytes": 27185249,
+  "subtitle_events": 177
+ },
+ "17": {
+  "file": "out/clips/L3_final_clip17_1080x1920.mp4",
+  "cover": "out/clips/L3_final_clip17_cover.jpg",
+  "hook": "قانون‌هایی که هیچ روزی عوض نمی‌شوند",
+  "series": "سطح ۳ · درس ۱۶",
+  "segs": [
+   [
+    1795.27,
+    1904.96
+   ]
+  ],
+  "sentences": [
+   [
+    440,
+    465
+   ]
+  ],
+  "speech_s": 109.69,
+  "total_s": 113.2,
+  "bytes": 28387272,
+  "subtitle_events": 208
+ }
+}

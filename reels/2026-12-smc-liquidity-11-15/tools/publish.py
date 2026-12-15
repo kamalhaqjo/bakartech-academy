@@ -16,6 +16,9 @@ YT_AT = dt.datetime.fromisoformat((sys.argv[sys.argv.index("--yt-at") + 1] if "-
 iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ"); mecca = lambda t: (t + dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
 TT_AT = [YT_AT + dt.timedelta(hours=1, days=k) for k in range(5)]
 IG_AT = [YT_AT + dt.timedelta(hours=2, minutes=30, days=k) for k in range(5)]
+# part 1 went out later than planned on 15 Dec (the session was down at 12:00 and 13:30 UTC): Instagram 14:30, TikTok 15:30 UTC
+if "--yt-at" not in sys.argv:
+    IG_AT[0] = dt.datetime(2026, 12, 15, 14, 30, tzinfo=dt.timezone.utc); TT_AT[0] = dt.datetime(2026, 12, 15, 15, 30, tzinfo=dt.timezone.utc)
 
 CH = [(0, "بالای سقف چه پنهان است؟"), (F["S02"], "معرفی فصل نقدینگی"), (F["S06"], "قسمت ۱: نقدینگی چیست و کجاست"), (F["S19"], "سه قانون علامت‌گذاری"),
       (F["S26"], "قسمت ۲: جاروکردن یا شکست واقعی"), (F["S35"], "بعد از جاروکردن: پنجرهٔ ده کندلی"), (F["S41"], "قسمت ۳: نقدینگی داخلی و خارجی"),

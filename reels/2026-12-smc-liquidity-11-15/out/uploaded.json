@@ -1,0 +1,61 @@
+{
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=0Qxf7GPuRBo",
+  "publishAt": "2026-12-15T11:00:00Z",
+  "vidiq_post": "10df5a5f-3353-447a-82ce-88fbc11da60c"
+ },
+ "instagram": [
+  {
+   "part": 1,
+   "at": "2026-12-15T14:30:00Z",
+   "vidiq_post": "ea8fae39-8bdd-48f6-9b43-450bb8f6a5cd"
+  },
+  {
+   "part": 2,
+   "at": "2026-12-16T13:30:00Z",
+   "vidiq_post": "d2265c40-a42a-4cd1-b4a6-b2e873601b3f"
+  },
+  {
+   "part": 3,
+   "at": "2026-12-17T13:30:00Z",
+   "vidiq_post": "d433085f-b005-4aee-a133-aeac6747191c"
+  },
+  {
+   "part": 4,
+   "at": "2026-12-18T13:30:00Z",
+   "vidiq_post": "23289a45-0bb4-415e-a44c-2a207f472ab1"
+  },
+  {
+   "part": 5,
+   "at": "2026-12-19T13:30:00Z",
+   "vidiq_post": "0168668c-916a-43d1-9cca-f7add52e50fe"
+  }
+ ],
+ "tiktok": [
+  {
+   "part": 1,
+   "at": "2026-12-15T15:30:00Z",
+   "metricool_id": 469510443
+  },
+  {
+   "part": 2,
+   "at": "2026-12-16T12:00:00Z",
+   "metricool_id": 469510976
+  },
+  {
+   "part": 3,
+   "at": "2026-12-17T12:00:00Z",
+   "metricool_id": 469511126
+  },
+  {
+   "part": 4,
+   "at": "2026-12-18T12:00:00Z",
+   "metricool_id": 469511384
+  },
+  {
+   "part": 5,
+   "at": "2026-12-19T12:00:00Z",
+   "metricool_id": 469511726
+  }
+ ]
+}

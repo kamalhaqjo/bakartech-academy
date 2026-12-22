@@ -7,3 +7,4 @@ remotion/out_*.log
 out/*_youtube.mp4
 clips/tmp/
 out/clips/*.mp4
+out/*_preview_720p.mp4

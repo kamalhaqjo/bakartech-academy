@@ -1,0 +1,186 @@
+{
+ "1": {
+  "file": "out/clips/Fund_L2-4_clip01_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip01_cover.jpg",
+  "hook": "۸ نوع خبر اقتصادی که هر تریدر طلا باید بشناسد",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    53.44,
+    180.905
+   ]
+  ],
+  "sentences": [
+   [
+    12,
+    35
+   ]
+  ],
+  "speech_s": 127.47,
+  "total_s": 130.97,
+  "bytes": 34549682,
+  "subtitle_events": 222
+ },
+ "2": {
+  "file": "out/clips/Fund_L2-4_clip02_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip02_cover.jpg",
+  "hook": "از این ۴ خبر هیچ‌وقت بدون برنامه عبور نکن",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    181.291,
+    212.932
+   ],
+   [
+    702.732,
+    727.432
+   ]
+  ],
+  "sentences": [
+   [
+    36,
+    40
+   ],
+   [
+    143,
+    148
+   ]
+  ],
+  "speech_s": 56.34,
+  "total_s": 59.87,
+  "bytes": 15912559,
+  "subtitle_events": 99
+ },
+ "3": {
+  "file": "out/clips/Fund_L2-4_clip03_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip03_cover.jpg",
+  "hook": "بازار به عدد واکنش نشان نمی‌دهد!",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    213.291,
+    262.205
+   ]
+  ],
+  "sentences": [
+   [
+    41,
+    52
+   ]
+  ],
+  "speech_s": 48.91,
+  "total_s": 52.41,
+  "bytes": 13310077,
+  "subtitle_events": 91
+ },
+ "4": {
+  "file": "out/clips/Fund_L2-4_clip04_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip04_cover.jpg",
+  "hook": "چرا خبر اقتصادی خوب، طلا را پایین می‌آورد؟",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    262.125,
+    337.505
+   ]
+  ],
+  "sentences": [
+   [
+    53,
+    66
+   ]
+  ],
+  "speech_s": 75.38,
+  "total_s": 78.88,
+  "bytes": 20543262,
+  "subtitle_events": 148
+ },
+ "5": {
+  "file": "out/clips/Fund_L2-4_clip05_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip05_cover.jpg",
+  "hook": "ساعت خبرهای مهم آمریکا به وقت کابل، مکه و تهران",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    377.645,
+    434.725
+   ]
+  ],
+  "sentences": [
+   [
+    76,
+    85
+   ]
+  ],
+  "speech_s": 57.08,
+  "total_s": 60.58,
+  "bytes": 16473981,
+  "subtitle_events": 116
+ },
+ "6": {
+  "file": "out/clips/Fund_L2-4_clip06_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip06_cover.jpg",
+  "hook": "هفته را بدون این جدول شروع نکن",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    434.645,
+    503.909
+   ]
+  ],
+  "sentences": [
+   [
+    86,
+    99
+   ]
+  ],
+  "speech_s": 69.26,
+  "total_s": 72.77,
+  "bytes": 19290766,
+  "subtitle_events": 128
+ },
+ "7": {
+  "file": "out/clips/Fund_L2-4_clip07_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip07_cover.jpg",
+  "hook": "روز خبر را به سه منطقه تقسیم کن: قبل، لحظهٔ خبر، بعد",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    612.451,
+    702.631
+   ]
+  ],
+  "sentences": [
+   [
+    126,
+    142
+   ]
+  ],
+  "speech_s": 90.18,
+  "total_s": 93.68,
+  "bytes": 25314093,
+  "subtitle_events": 187
+ },
+ "8": {
+  "file": "out/clips/Fund_L2-4_clip08_1080x1920.mp4",
+  "cover": "out/clips/Fund_L2-4_clip08_cover.jpg",
+  "hook": "دو اشتباه مرگبار در روز خبر",
+  "series": "تحلیل فاندامنتال · درس ۲ تا ۴",
+  "segs": [
+   [
+    741.312,
+    798.392
+   ]
+  ],
+  "sentences": [
+   [
+    152,
+    160
+   ]
+  ],
+  "speech_s": 57.08,
+  "total_s": 60.58,
+  "bytes": 16227532,
+  "subtitle_events": 112
+ }
+}

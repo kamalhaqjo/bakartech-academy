@@ -1,0 +1,126 @@
+{
+ "youtube": {
+  "url": "https://www.youtube.com/watch?v=96WTPBGFwes",
+  "id": "96WTPBGFwes",
+  "privacy": "private",
+  "publishAt": "2026-12-24T11:00:00Z",
+  "via": "vidIQ",
+  "vidiq_post": "0c2a0f13-98a5-4796-a12d-e61f3141490f"
+ },
+ "instagram": [
+  {
+   "n": 1,
+   "at": "2026-12-24T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "0932bb1b-73a3-46dd-9f28-a2c27fafaab4",
+   "file": "out/clips/Fund_L2-4_clip01_1080x1920.mp4"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-25T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "bb6c7b58-cf7c-4814-81a5-76932903e3d0",
+   "file": "out/clips/Fund_L2-4_clip02_1080x1920.mp4"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-26T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "8b9d9523-65c2-4ee5-8b70-a33fad490c58",
+   "file": "out/clips/Fund_L2-4_clip03_1080x1920.mp4"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-27T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "57f47e34-faec-48f9-b1bc-0483ce0eab88",
+   "file": "out/clips/Fund_L2-4_clip04_1080x1920.mp4"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-28T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "e94d69ee-8e82-4c76-9e18-ce258ac89b91",
+   "file": "out/clips/Fund_L2-4_clip05_1080x1920.mp4"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-29T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "d7132e69-7c0c-4a56-a3e3-c83fec1c9887",
+   "file": "out/clips/Fund_L2-4_clip06_1080x1920.mp4"
+  },
+  {
+   "n": 7,
+   "at": "2026-12-30T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "982db8c4-8706-4183-b017-9c4b03f3cfcd",
+   "file": "out/clips/Fund_L2-4_clip07_1080x1920.mp4"
+  },
+  {
+   "n": 8,
+   "at": "2026-12-31T14:00:00Z",
+   "via": "vidIQ",
+   "vidiq_post": "333a555f-002c-42bb-a491-25b3fe255191",
+   "file": "out/clips/Fund_L2-4_clip08_1080x1920.mp4"
+  }
+ ],
+ "tiktok": [
+  {
+   "n": 1,
+   "at": "2026-12-24T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479651664,
+   "file": "out/clips/Fund_L2-4_clip01_1080x1920.mp4"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-25T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479651792,
+   "file": "out/clips/Fund_L2-4_clip02_1080x1920.mp4"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-26T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479651869,
+   "file": "out/clips/Fund_L2-4_clip03_1080x1920.mp4"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-27T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479651982,
+   "file": "out/clips/Fund_L2-4_clip04_1080x1920.mp4"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-28T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479652130,
+   "file": "out/clips/Fund_L2-4_clip05_1080x1920.mp4"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-29T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479652289,
+   "file": "out/clips/Fund_L2-4_clip06_1080x1920.mp4"
+  },
+  {
+   "n": 7,
+   "at": "2026-12-30T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479652379,
+   "file": "out/clips/Fund_L2-4_clip07_1080x1920.mp4"
+  },
+  {
+   "n": 8,
+   "at": "2026-12-31T14:00:00Z",
+   "via": "Metricool",
+   "metricool_id": 479652463,
+   "file": "out/clips/Fund_L2-4_clip08_1080x1920.mp4"
+  }
+ ]
+}

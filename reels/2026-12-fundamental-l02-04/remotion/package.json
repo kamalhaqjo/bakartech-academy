@@ -1,0 +1,19 @@
+{
+  "name": "bakartech-fundamental-lesson01-remotion",
+  "private": true,
+  "type": "module",
+  "description": "Fundamental analysis course, lesson 1, rendered shot by shot from ../DIRECTOR.md with Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "sheet": "node render.mjs --sheet",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/cli": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.539"
+  }
+}

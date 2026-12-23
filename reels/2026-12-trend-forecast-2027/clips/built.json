@@ -1,0 +1,68 @@
+{
+ "1": {
+  "file": "out/clips/Forecast2027_clip01_1080x1920.mp4",
+  "cover": "out/clips/Forecast2027_clip01_cover.jpg",
+  "hook": "۲۰۲۷ برای طلا چه می‌شود؟",
+  "series": "طلا و بیت‌کوین در ۲۰۲۷",
+  "segs": [
+   [
+    84.026,
+    186.406
+   ]
+  ],
+  "sentences": [
+   [
+    15,
+    30
+   ]
+  ],
+  "speech_s": 102.38,
+  "total_s": 105.88,
+  "bytes": 28588180,
+  "subtitle_events": 191
+ },
+ "2": {
+  "file": "out/clips/Forecast2027_clip02_1080x1920.mp4",
+  "cover": "out/clips/Forecast2027_clip02_cover.jpg",
+  "hook": "بیت‌کوین ۴۵ هزار دلار؛ بعدش چه؟",
+  "series": "طلا و بیت‌کوین در ۲۰۲۷",
+  "segs": [
+   [
+    186.503,
+    287.043
+   ]
+  ],
+  "sentences": [
+   [
+    31,
+    48
+   ]
+  ],
+  "speech_s": 100.54,
+  "total_s": 104.04,
+  "bytes": 29515421,
+  "subtitle_events": 208
+ },
+ "3": {
+  "file": "out/clips/Forecast2027_clip03_1080x1920.mp4",
+  "cover": "out/clips/Forecast2027_clip03_cover.jpg",
+  "hook": "سه قانون برای استفاده از پیش‌بینی‌ها",
+  "series": "طلا و بیت‌کوین در ۲۰۲۷",
+  "segs": [
+   [
+    287.152,
+    351.105
+   ]
+  ],
+  "sentences": [
+   [
+    49,
+    61
+   ]
+  ],
+  "speech_s": 63.95,
+  "total_s": 67.47,
+  "bytes": 18386293,
+  "subtitle_events": 118
+ }
+}

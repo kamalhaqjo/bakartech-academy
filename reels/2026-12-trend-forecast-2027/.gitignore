@@ -1,0 +1,10 @@
+input/voice_video.wav
+remotion/audio/build/
+remotion/public/mix.wav
+remotion/out/
+remotion/node_modules/
+remotion/out_*.log
+out/*_youtube.mp4
+clips/tmp/
+out/clips/*.mp4
+out/*_preview_720p.mp4

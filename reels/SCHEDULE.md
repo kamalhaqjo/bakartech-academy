@@ -26,4 +26,4 @@
 
 جمع: ۳۶ کلیپ در اینستاگرام، ۳۶ در تیک‌تاک و ۳۶ در فیسبوک، همه زمان‌بندی‌شده (۲۳ دسامبر ۲۰۲۶).
 
-لینک ویدیوهای کامل: طلا و بیت‌کوین ۲۰۲۷ https://youtu.be/bAAMx224E_c · فاندامنتال ۲ تا ۴ https://youtu.be/96WTPBGFwes · فاندامنتال ۱ https://youtu.be/8iTKUDO0QEg · اسمارت مانی نقدینگی https://youtu.be/0Qxf7GPuRBo · سطح ۳ قسمت آخر https://youtu.be/YeLwL0m8_jE
+لینک ویدیوهای کامل: طلا و بیت‌کوین ۲۰۲۷ https://youtu.be/fC4LQiKdBEA · فاندامنتال ۲ تا ۴ https://youtu.be/96WTPBGFwes · فاندامنتال ۱ https://youtu.be/8iTKUDO0QEg · اسمارت مانی نقدینگی https://youtu.be/0Qxf7GPuRBo · سطح ۳ قسمت آخر https://youtu.be/YeLwL0m8_jE

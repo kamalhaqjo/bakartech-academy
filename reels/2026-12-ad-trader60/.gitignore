@@ -9,3 +9,4 @@ out/bundle.js
 out/*.log
 out/parts.txt
 out/stills_v/
+out/fix_*

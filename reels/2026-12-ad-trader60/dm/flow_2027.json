@@ -1,0 +1,137 @@
+{
+ "v": 1,
+ "triggers": [
+  {
+   "kind": "message",
+   "keywords": {
+    "match": "contains",
+    "values": [
+     "۲۰۲۷",
+     "2027",
+     "٢٠٢٧"
+    ]
+   }
+  }
+ ],
+ "start": "welcome",
+ "nodes": {
+  "welcome": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "سلام 👋 به «نقشهٔ تریدر ۶۰ روزه» خوش آمدی.\n\nشصت روز آموزش هدفمند و تمرین عملی تا با نظم و قانون معامله کنی.\nشهریهٔ افتتاحیه: ۹۹ دلار\n\nیکی را انتخاب کن 👇"
+    }
+   ],
+   "buttons": [
+    {
+     "id": "join",
+     "title": "ثبت‌نام می‌کنم",
+     "kind": "postback",
+     "next": "tag_join"
+    },
+    {
+     "id": "info",
+     "title": "جزئیات دوره",
+     "kind": "postback",
+     "next": "info"
+    },
+    {
+     "id": "ask",
+     "title": "سؤال دارم",
+     "kind": "postback",
+     "next": "tag_question"
+    }
+   ],
+   "next": null
+  },
+  "info": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "در این ۶۰ روز:\n🎯 آموزش هدفمند\n📈 تمرین عملی\n🛡 مدیریت ریسک\n📓 ژورنال‌نویسی\n✅ ساخت پلن معاملاتی مشخص\n\nشهریهٔ افتتاحیه: ۹۹ دلار\nدوره آموزشی است و سود را تضمین نمی‌کند."
+    }
+   ],
+   "buttons": [
+    {
+     "id": "join2",
+     "title": "ثبت‌نام می‌کنم",
+     "kind": "postback",
+     "next": "tag_join"
+    },
+    {
+     "id": "ask2",
+     "title": "سؤال دارم",
+     "kind": "postback",
+     "next": "tag_question"
+    }
+   ],
+   "next": null
+  },
+  "tag_join": {
+   "type": "action",
+   "items": [
+    {
+     "type": "add_tag",
+     "tag": "trader60-signup"
+    },
+    {
+     "type": "open_conversation"
+    }
+   ],
+   "next": "join"
+  },
+  "join": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "عالی ✅ برای تکمیل ثبت‌نام، در تلگرام یا واتساپ پیام بده و بنویس «۲۰۲۷»."
+    }
+   ],
+   "buttons": [
+    {
+     "id": "tg",
+     "title": "تلگرام",
+     "kind": "url",
+     "url": "https://t.me/kamalhaqjo"
+    },
+    {
+     "id": "wa",
+     "title": "واتساپ",
+     "kind": "url",
+     "url": "https://wa.me/966538446545"
+    }
+   ],
+   "next": null
+  },
+  "tag_question": {
+   "type": "action",
+   "items": [
+    {
+     "type": "add_tag",
+     "tag": "trader60-question"
+    },
+    {
+     "type": "open_conversation"
+    }
+   ],
+   "next": "question"
+  },
+  "question": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "سؤالت را همین‌جا بنویس 🙏 می‌خوانم و در اولین فرصت جواب می‌دهم."
+    }
+   ],
+   "next": null
+  }
+ }
+}

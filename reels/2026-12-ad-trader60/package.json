@@ -1,0 +1,1 @@
+{"name":"bakartech-ad-trader60","private":true,"type":"module","description":"46 s vertical ad for the 60-day trader course: three.js scenes rendered frame by frame","dependencies":{"three":"0.180.0","esbuild":"0.25.9"}}

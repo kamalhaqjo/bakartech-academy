@@ -1,0 +1,156 @@
+{
+ "v": 1,
+ "triggers": [
+  {
+   "kind": "comment",
+   "post": "any",
+   "keywords": {
+    "match": "is",
+    "values": [
+     "۲۰۲۷",
+     "2027",
+     "٢٠٢٧"
+    ]
+   },
+   "publicReply": [
+    "جزئیات را دایرکت کردم 📩",
+    "دایرکتت را ببین 📩"
+   ]
+  }
+ ],
+ "start": "welcome",
+ "nodes": {
+  "welcome": {
+   "type": "send",
+   "mode": "private_reply",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "سلام تریدر 👋 به «نقشهٔ تریدر ۶۰ روزه» خوش آمدی.\n\nشصت روز آموزش هدفمند و تمرین عملی تا با نظم و قانون معامله کنی.\nشهریهٔ افتتاحیه با کد 2027: ۹۹ دلار\n\nیکی را انتخاب کن 👇"
+    }
+   ],
+   "buttons": [
+    {
+     "id": "join",
+     "title": "ثبت‌نام می‌کنم",
+     "kind": "postback",
+     "next": "tag_join"
+    },
+    {
+     "id": "info",
+     "title": "جزئیات دوره",
+     "kind": "postback",
+     "next": "info"
+    },
+    {
+     "id": "ask",
+     "title": "سؤال دارم",
+     "kind": "postback",
+     "next": "tag_question"
+    }
+   ],
+   "next": null
+  },
+  "info": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "در این ۶۰ روز:\n🎯 آموزش هدفمند\n📈 تمرین عملی\n🛡 مدیریت ریسک\n📓 ژورنال‌نویسی\n✅ ساخت پلن معاملاتی مشخص\n\nشهریهٔ افتتاحیه با کد 2027: ۹۹ دلار\nدوره آموزشی است و سود را تضمین نمی‌کند."
+    }
+   ],
+   "buttons": [
+    {
+     "id": "join2",
+     "title": "ثبت‌نام می‌کنم",
+     "kind": "postback",
+     "next": "tag_join"
+    },
+    {
+     "id": "ask2",
+     "title": "سؤال دارم",
+     "kind": "postback",
+     "next": "tag_question"
+    }
+   ],
+   "next": null
+  },
+  "tag_join": {
+   "type": "action",
+   "items": [
+    {
+     "type": "add_tag",
+     "tag": "trader60-signup"
+    },
+    {
+     "type": "open_conversation"
+    }
+   ],
+   "next": "join"
+  },
+  "join": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "عالی ✅ ثبت‌نام در ربات تلگرام:\n۱. Start را بزن و «دوره ۶۰ روزه» را باز کن.\n۲. «ثبت‌نام و پرداخت» و بعد کشورت را بزن.\n۳. «وارد کردن کد تخفیف» را بزن و 2027 را با عدد انگلیسی بفرست تا مبلغ ۹۹ دلار شود."
+    }
+   ],
+   "buttons": [
+    {
+     "id": "bot",
+     "title": "ربات ثبت‌نام",
+     "kind": "url",
+     "url": "https://t.me/Bakartechbot"
+    },
+    {
+     "id": "wa",
+     "title": "پشتیبانی واتساپ",
+     "kind": "url",
+     "url": "https://wa.me/message/QV534CAWK6ZIL1"
+    }
+   ],
+   "next": null
+  },
+  "tag_question": {
+   "type": "action",
+   "items": [
+    {
+     "type": "add_tag",
+     "tag": "trader60-question"
+    },
+    {
+     "type": "open_conversation"
+    }
+   ],
+   "next": "question"
+  },
+  "question": {
+   "type": "send",
+   "mode": "window",
+   "blocks": [
+    {
+     "type": "text",
+     "text": "سؤالت را همین‌جا یا در واتساپ بنویس 🙏 خودم جواب می‌دهم."
+    }
+   ],
+   "next": null,
+   "buttons": [
+    {
+     "id": "wa2",
+     "title": "پشتیبانی واتساپ",
+     "kind": "url",
+     "url": "https://wa.me/message/QV534CAWK6ZIL1"
+    },
+    {
+     "id": "tg2",
+     "title": "پشتیبانی تلگرام",
+     "kind": "url",
+     "url": "https://t.me/BakarSupport"
+    }
+   ]
+  }
+ }
+}

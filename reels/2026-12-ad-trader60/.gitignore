@@ -7,3 +7,5 @@ out/bundle.js
 *.wav
 *.mp4
 out/*.log
+out/parts.txt
+out/stills_v/
